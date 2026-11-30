@@ -1,0 +1,15 @@
+Paper Fig. 9 map, obstacle discs r = 0.25 m, safety margin 0.15 m (RRT* plans with 0.3 m), 4000 RRT* iterations, 20/20 seeds found a path
+
+metric                 A* + QP (paper)    RRT* + QP mean    RRT* std   RRT* best
+waypoints                           12              12.4       0.735          12
+polyline_length                  13.07             12.37      0.0628       12.29
+trajectory_length                13.27             12.46       0.221       12.31
+total_time                       65.36             61.87       0.314       61.45
+snap_cost                      0.01552           0.07225       0.125     0.01055
+time_in_obstacles                    0                 0           0           0
+min_clearance                   0.3225            0.3242      0.0209      0.3361
+peak_speed                      0.3549            0.3711      0.0526      0.3552
+peak_acc                        0.1203            0.1454      0.0405      0.1082
+plan_time_ms                     0.131              2106         240        2181
+qp_time_ms                       39.27             115.7         348       32.98
+refinement_rounds                    0              0.05       0.218           0

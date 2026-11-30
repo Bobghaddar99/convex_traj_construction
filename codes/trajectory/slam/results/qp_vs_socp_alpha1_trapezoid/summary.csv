@@ -1,0 +1,7 @@
+case,method,total_time_s,snap_cost,peak_speed,speed_over_pct,peak_accel,accel_over_pct,blocked_samples
+slam_A_south_west_room,QP,49.99,46.2,0.3426,0.0,0.5047,152.37,0
+slam_A_south_west_room,SOCP,93.48,0.7704,0.1996,0.0,0.1508,0.0,0
+slam_B_middle_room,QP,58.8,158.9,0.3682,0.0,0.659,229.51,0
+slam_B_middle_room,SOCP,114.54,0.9301,0.1996,0.0,0.1508,0.0,0
+slam_C_south_east_room,QP,49.98,50.18,0.3806,0.0,0.514,156.98,0
+slam_C_south_east_room,SOCP,97.82,0.6655,0.1992,0.0,0.1486,0.0,0

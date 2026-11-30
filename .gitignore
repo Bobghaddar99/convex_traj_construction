@@ -1,3 +1,6 @@
+# Python
+__pycache__/
+*.pyc
 
-# ROS bag databases
-codes/turtlebot3_house_slam/runs/**/bag/*.db3
+# ROS bag databases (too large for GitHub)
+codes/turtlebot3_house_slam/runs/**/bag/

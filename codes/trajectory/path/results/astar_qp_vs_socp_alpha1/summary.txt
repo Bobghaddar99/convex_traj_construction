@@ -1,0 +1,7 @@
+Paper Figure 9 map, A* waypoints. SOCP nominal timing. Limits 0.5 m/s, 0.2 m/s^2.
+
+                  method waypoints total_time snap_cost peak_speed speed_over_pct  peak_acc acc_over_pct time_in_obstacles min_clearance refinement_rounds
+                 A* + QP        12      65.36   0.02337     0.3565              0    0.1173            0                 0        0.2555                 0
+     A* + SOCP (alpha=1)        12      65.36   0.02337     0.3565              0    0.1173            0                 0        0.2555                 0
+
+SOCP time saving vs QP: 0.00 s (0.0%)

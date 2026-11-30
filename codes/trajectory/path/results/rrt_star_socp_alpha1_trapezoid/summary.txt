@@ -1,0 +1,11 @@
+Figure 9 map, obstacle discs r = 0.25 m, margin 0.15 m, 20/20 RRT* seeds found a path. Limits 0.5 m/s, 0.2 m/s^2. SOCP alpha: fixed at 1.
+
+ plannermethod           stat waypoints polyline_length total_time snap_cost peak_speed speed_over_pct  peak_acc acc_over_pct time_in_obstacles min_clearance refinement_rounds
+      A*    QP          value        12           13.07      65.36   0.02337     0.3565              0    0.1173            0                 0        0.2555                 0
+    RRT*    QP           mean     12.45           12.37      61.87    0.1052     0.3659              0    0.1499        3.768                 0        0.3149               0.1
+    RRT*    QP            std    0.8047         0.06277     0.3138    0.1378     0.0291              0     0.048        11.31                 0       0.02486               0.3
+    RRT*    QP  best (seed 2)        11           12.31      61.57   0.01993     0.3576              0    0.1147            0                 0        0.3188                 0
+      A*  SOCP          value        12           13.07      53.47   0.07569     0.4391              0    0.1522            0                 0        0.3045                 0
+    RRT*  SOCP           mean     12.35           12.37      52.34   0.09228     0.4538              0    0.1535            0                 0        0.3137                 0
+    RRT*  SOCP            std    0.7921         0.06277      1.538   0.03755    0.01634              0    0.0106            0                 0       0.02501                 0
+    RRT*  SOCP  best (seed 2)        11           12.31      49.55    0.0595     0.4453              0    0.1465            0                 0        0.3391                 0

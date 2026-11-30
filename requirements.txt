@@ -1,0 +1,11 @@
+# Python packages for codes/path_search and codes/trajectory
+# (the ROS 2 / Gazebo part in codes/turtlebot3_house_slam needs a ROS 2 install instead)
+numpy
+scipy
+matplotlib
+cvxpy
+clarabel
+osqp
+pathfinding
+pyyaml
+pillow
