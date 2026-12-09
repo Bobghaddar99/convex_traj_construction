@@ -1,0 +1,6 @@
+map,width,height,start,goal,v_max,a_max,v_ref,timing,fixed_alpha,margin,diagonal,method,alpha,waypoints,refinement_rounds,total_time_s,snap_cost,trajectory_length_m,peak_speed,speed_over_pct,peak_acc,acc_over_pct,peak_axis_acc,time_in_obstacle_s,left_map,min_clearance_m,solver_status,solve_time_ms,solver,solver_iterations,osqp_iterations,solver_solves
+grid_map_1,10,10,"(0, 0)","(9, 9)",0.5,0.2,0.2,nominal,,0.15,only_when_no_obstacle,Dijkstra (Reference),0.6631,12,0,46.08,0.284,14.396,0.491,0.0,0.2006,0.3,0.1857,0.0,False,0.37,optimal,571.7,SOCP,107,,11
+grid_map_1,10,10,"(0, 0)","(9, 9)",0.5,0.2,0.2,nominal,,0.15,only_when_no_obstacle,Euclidean Distance,0.7617,12,0,52.94,0.1826,14.503,0.4738,0.0,0.2006,0.3,0.2005,0.0,False,0.461,optimal,502.2,SOCP,102,,11
+grid_map_1,10,10,"(0, 0)","(9, 9)",0.5,0.2,0.2,nominal,,0.15,only_when_no_obstacle,Manhattan Distance,0.7637,12,0,53.07,0.1119,13.976,0.4794,0.0,0.2,0.0,0.2,0.0,False,0.422,optimal,538.9,SOCP,102,,11
+grid_map_1,10,10,"(0, 0)","(9, 9)",0.5,0.2,0.2,nominal,,0.15,only_when_no_obstacle,Diagonal Distance,0.7637,12,0,53.07,0.1119,13.976,0.4794,0.0,0.2,0.0,0.2,0.0,False,0.422,optimal,503.0,SOCP,102,,11
+grid_map_1,10,10,"(0, 0)","(9, 9)",0.5,0.2,0.2,nominal,,0.15,only_when_no_obstacle,RRT*,0.7871,12,0,51.06,0.1392,12.983,0.4542,0.0,0.2004,0.2,0.1808,0.0,False,0.308,optimal,509.7,SOCP,102,,11

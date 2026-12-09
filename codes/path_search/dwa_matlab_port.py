@@ -1,19 +1,4 @@
-"""
-Line-by-line Python port of Atsushi Sakai's MATLAB DWA sample
-(AtsushiSakai/MATLABRobotics, PathPlanning/DynamicWindowApproach/DynamicWindowApproachSample.m,
-Modified BSD), which the paper's Table 3 parameters appear to come from
-(5000 window steps, 0.1 s step, 1 deg = 0.017 rad yaw-rate resolution).
 
-Faithful to the MATLAB, including its quirks:
-  * motion model x = F x + B u: position advanced with the OLD yaw, then yaw += w dt
-  * heading score in degrees, 180 - |goalTheta - theta|, no angle wrapping
-  * dist score = min(2, min_i ||p - ob_i|| - R)   (no hard collision rejection)
-  * each score column normalised by its sum, feval = evalParam(1:3) . [heading dist vel]
-  * argmax picks the first maximum (MATLAB max)
-  * MATLAB colon ranges a:s:b and the `while time <= evaldt` float accumulation
-
-Validated against the original .m run in GNU Octave (see compare_dwa_port.py).
-"""
 import json
 import math
 import os

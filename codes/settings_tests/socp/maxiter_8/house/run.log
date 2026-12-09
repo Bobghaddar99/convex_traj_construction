@@ -1,0 +1,15 @@
+/home/ibrahim/Desktop/convex/codes/trajectory/adaptive_time.py:121: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  self.problem.solve(solver=cp.CLARABEL, warm_start=True, **CLARABEL_SETTINGS)
+solver settings changed: clarabel_max_iter=8
+turtlebot3_house: SOCP, limits |v| <= 0.5, |a| <= 0.2, v_ref 0.2; waypoints from /home/ibrahim/Desktop/convex/codes/settings_tests/plans
+
+A_south_west_room    Diagonal Distance      alpha 1.589    79.4 s  peak |v| 0.216  |a| 0.200  refined 0x  clearance 0.30 m  collision-free, within limits
+A_south_west_room    RRT*                   alpha 1.565    73.2 s  peak |v| 0.228  |a| 0.062  refined 0x  clearance 0.32 m  collision-free, within limits
+
+B_middle_room        Diagonal Distance      alpha 1.815   106.7 s  peak |v| 0.203  |a| 0.200  refined 0x  clearance 0.30 m  collision-free, within limits
+B_middle_room        RRT*                   alpha 0.894    49.6 s  peak |v| 0.399  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+
+C_south_east_room    Diagonal Distance      alpha 1.602    80.0 s  peak |v| 0.238  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.2% between checked points)
+C_south_east_room    RRT*                   alpha 0.857    41.5 s  peak |v| 0.433  |a| 0.200  refined 0x  clearance 0.35 m  collision-free, within limits
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/socp/maxiter_8/house

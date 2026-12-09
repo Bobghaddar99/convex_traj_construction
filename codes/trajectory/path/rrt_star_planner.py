@@ -54,11 +54,14 @@ def point_free(points, margin):
     return in_map & (clearance(points) > margin)
 
 
-def segment_free(a, b, margin, step=0.02):
-    """Check a straight segment by sampling it every `step` metres."""
+def segment_free(a, b, margin, step=0.02, free=None):
+    """Check a straight segment by sampling it every `step` metres.
+
+    free(points, margin) -> bool array; default: this module's Figure 9 map."""
+    free = free or point_free
     n = max(2, int(np.ceil(np.linalg.norm(b - a) / step)) + 1)
     points = a + np.linspace(0, 1, n)[:, None] * (b - a)
-    return bool(point_free(points, margin).all())
+    return bool(free(points, margin).all())
 
 
 # --------------------------------------------------------------------------- paper A* (Eqs. 6-9)
@@ -109,8 +112,12 @@ def astar_paper(p_tie=0.001):
 
 
 # --------------------------------------------------------------------------- RRT*
-def rrt_star(rng, margin, iters=4000, eta=0.5, goal_bias=0.1, goal_tol=0.5):
+def rrt_star(rng, margin, iters=4000, eta=0.5, goal_bias=0.1, goal_tol=0.5,
+             start=None, goal=None, bounds=None, free=None):
     """RRT* from START to GOAL in continuous space.
+
+    start, goal, bounds ((xmin, ymin), (xmax, ymax)) and free(points, margin) default to
+    the Figure 9 map; pass them to plan on another map.
 
     eta        maximum step length (m)
     goal_bias  probability of sampling the goal itself
@@ -118,19 +125,23 @@ def rrt_star(rng, margin, iters=4000, eta=0.5, goal_bias=0.1, goal_tol=0.5):
 
     Returns (path or None, tree nodes, parent indices, planning time in s).
     """
+    START_, GOAL_ = (START if start is None else np.asarray(start, float)), \
+                    (GOAL if goal is None else np.asarray(goal, float))
+    lo, hi = (np.zeros(2), np.full(2, SIZE)) if bounds is None else map(np.asarray, bounds)
+    free = free or point_free
     t0 = time.perf_counter()
-    nodes, parent, cost = [START.copy()], [-1], [0.0]
+    nodes, parent, cost = [START_.copy()], [-1], [0.0]
     best_goal, best_cost = -1, math.inf
 
     for _ in range(iters):
         # 1. Sample a point and steer from the nearest node towards it.
-        q = GOAL.copy() if rng.random() < goal_bias else rng.uniform(0, SIZE, 2)
+        q = GOAL_.copy() if rng.random() < goal_bias else rng.uniform(lo, hi)
         P = np.array(nodes)
         nearest = int(np.linalg.norm(P - q, axis=1).argmin())
         step = q - P[nearest]
         length = np.linalg.norm(step)
         q_new = q if length <= eta else P[nearest] + eta * step / length
-        if not point_free(q_new, margin)[0] or not segment_free(P[nearest], q_new, margin):
+        if not free(np.atleast_2d(q_new), margin)[0] or not segment_free(P[nearest], q_new, margin, free=free):
             continue
 
         # 2. Choose the cheapest parent among the nearby nodes.
@@ -141,7 +152,7 @@ def rrt_star(rng, margin, iters=4000, eta=0.5, goal_bias=0.1, goal_tol=0.5):
         best_parent, new_cost = nearest, cost[nearest] + np.linalg.norm(P[nearest] - q_new)
         for j in near:
             c = cost[j] + dist[j]
-            if c < new_cost and segment_free(P[j], q_new, margin):
+            if c < new_cost and segment_free(P[j], q_new, margin, free=free):
                 best_parent, new_cost = j, c
         nodes.append(q_new)
         parent.append(best_parent)
@@ -151,7 +162,7 @@ def rrt_star(rng, margin, iters=4000, eta=0.5, goal_bias=0.1, goal_tol=0.5):
         # 3. Rewire: nearby nodes that are cheaper to reach through the new node.
         for j in near:
             c = new_cost + dist[j]
-            if c + 1e-12 < cost[j] and segment_free(q_new, P[j], margin):
+            if c + 1e-12 < cost[j] and segment_free(q_new, P[j], margin, free=free):
                 decrease = cost[j] - c
                 parent[j] = new
                 cost[j] = c
@@ -163,28 +174,28 @@ def rrt_star(rng, margin, iters=4000, eta=0.5, goal_bias=0.1, goal_tol=0.5):
                         stack.append(v)
 
         # 4. Try to finish the path at the goal.
-        to_goal = np.linalg.norm(q_new - GOAL)
-        if to_goal <= goal_tol and segment_free(q_new, GOAL, margin) and new_cost + to_goal < best_cost:
+        to_goal = np.linalg.norm(q_new - GOAL_)
+        if to_goal <= goal_tol and segment_free(q_new, GOAL_, margin, free=free) and new_cost + to_goal < best_cost:
             best_goal, best_cost = new, new_cost + to_goal
         elif best_goal >= 0:
-            best_cost = cost[best_goal] + np.linalg.norm(nodes[best_goal] - GOAL)
+            best_cost = cost[best_goal] + np.linalg.norm(nodes[best_goal] - GOAL_)
 
     plan_time = time.perf_counter() - t0
     if best_goal < 0:
         return None, nodes, parent, plan_time
-    path, u = [GOAL.copy()], best_goal
+    path, u = [GOAL_.copy()], best_goal
     while u != -1:
         path.append(nodes[u])
         u = parent[u]
     return np.array(path[::-1]), nodes, parent, plan_time
 
 
-def shortcut(path, margin):
+def shortcut(path, margin, free=None):
     """Greedy shortcut: from each kept point jump to the farthest point it can see directly."""
     out, i = [path[0]], 0
     while i < len(path) - 1:
         j = len(path) - 1
-        while j > i + 1 and not segment_free(path[i], path[j], margin):
+        while j > i + 1 and not segment_free(path[i], path[j], margin, free=free):
             j -= 1
         out.append(path[j])
         i = j

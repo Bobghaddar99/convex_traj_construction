@@ -1,0 +1,7 @@
+map,controller,v_max,a_max,v_ref,continuity,margin,alpha,qp_solver,osqp_eps,osqp_max_iter,goal,method,waypoints,refinement_rounds,total_time_s,snap_cost,trajectory_length_m,peak_speed,speed_over_pct,peak_acc,acc_over_pct,peak_axis_acc,time_in_obstacle_s,left_map,min_clearance_m,solver_status,solve_time_ms,solver,solver_iterations,osqp_iterations,solver_solves
+turtlebot3_house,QP,0.5,0.2,0.2,3,0.15,1.0,osqp-only,1e-09,400000,A_south_west_room,Diagonal Distance,45,0,49.99,46.2,10.058,0.3426,0.0,0.5047,152.4,0.4922,0.0,False,0.304,user_limit,7506.9,OSQP,400000,400000,1
+turtlebot3_house,QP,0.5,0.2,0.2,3,0.15,1.0,osqp-only,1e-09,400000,A_south_west_room,RRT*,14,0,46.78,0.09249,9.395,0.3567,0.0,0.1523,0.0,0.1378,0.0,False,0.32,optimal,60.4,OSQP,2100,2100,1
+turtlebot3_house,QP,0.5,0.2,0.2,3,0.15,1.0,osqp-only,1e-09,400000,B_middle_room,Diagonal Distance,57,0,58.8,158.9,11.889,0.3682,0.0,0.659,229.5,0.6309,0.0,False,0.3,user_limit,8832.8,OSQP,400000,400000,1
+turtlebot3_house,QP,0.5,0.2,0.2,3,0.15,1.0,osqp-only,1e-09,400000,B_middle_room,RRT*,16,0,55.55,0.1249,11.21,0.356,0.0,0.1599,0.0,0.1459,0.0,False,0.3,optimal,45.2,OSQP,1850,1850,1
+turtlebot3_house,QP,0.5,0.2,0.2,3,0.15,1.0,osqp-only,1e-09,400000,C_south_east_room,Diagonal Distance,49,0,49.98,50.18,10.026,0.3806,0.0,0.514,157.0,0.4739,0.0,False,0.3,user_limit,6499.4,OSQP,400000,400000,1
+turtlebot3_house,QP,0.5,0.2,0.2,3,0.15,1.0,osqp-only,1e-09,400000,C_south_east_room,RRT*,12,0,48.46,0.08758,9.72,0.3714,0.0,0.1469,0.0,0.1456,0.0,False,0.35,optimal,34.5,OSQP,1650,1650,1

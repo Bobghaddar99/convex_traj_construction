@@ -154,3 +154,43 @@ State these next to the figures:
 - [diagonal_velocity_acceleration.csv](5_tables/diagonal_velocity_acceleration.csv)
 - [navfn_velocity_acceleration.csv](5_tables/navfn_velocity_acceleration.csv)
 - [slam_mapping_drive.csv](5_tables/slam_mapping_drive.csv)
+
+## dwa figures
+
+Per planner and goal, paper (orange) and alternative weights (green) together: the map with trajectories, and |v| and |a| against time, each with a box that explains every line and its numbers. Only runs that reached the goal are drawn; if none did, the failed run that ended closest to the goal. Made by `nav2/dwa_figures.py` from the saved trials.
+
+### NavFn A*, goal A
+
+![navfn_goal_A_map](6_dwa_figures/navfn_goal_A_map.png)
+
+![navfn_goal_A_velocity_acceleration](6_dwa_figures/navfn_goal_A_velocity_acceleration.png)
+
+### NavFn A*, goal B
+
+![navfn_goal_B_map](6_dwa_figures/navfn_goal_B_map.png)
+
+![navfn_goal_B_velocity_acceleration](6_dwa_figures/navfn_goal_B_velocity_acceleration.png)
+
+### NavFn A*, goal C
+
+![navfn_goal_C_map](6_dwa_figures/navfn_goal_C_map.png)
+
+![navfn_goal_C_velocity_acceleration](6_dwa_figures/navfn_goal_C_velocity_acceleration.png)
+
+### Diagonal A*, goal A
+
+![diagonal_goal_A_map](6_dwa_figures/diagonal_goal_A_map.png)
+
+![diagonal_goal_A_velocity_acceleration](6_dwa_figures/diagonal_goal_A_velocity_acceleration.png)
+
+### Diagonal A*, goal B
+
+![diagonal_goal_B_map](6_dwa_figures/diagonal_goal_B_map.png)
+
+![diagonal_goal_B_velocity_acceleration](6_dwa_figures/diagonal_goal_B_velocity_acceleration.png)
+
+### Diagonal A*, goal C
+
+![diagonal_goal_C_map](6_dwa_figures/diagonal_goal_C_map.png)
+
+![diagonal_goal_C_velocity_acceleration](6_dwa_figures/diagonal_goal_C_velocity_acceleration.png)

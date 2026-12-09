@@ -1,0 +1,338 @@
+{
+ "reference": "osqp_1e-9_400000",
+ "configs": [
+  {
+   "name": "osqp_1e-3_4000",
+   "eps": 0.001,
+   "max_iter": 4000,
+   "note": "OSQP defaults",
+   "path": {
+    "n": 5,
+    "steps_median": 250,
+    "steps_max": 300,
+    "ms_mean": 29.0,
+    "dev_max_um": 0.0,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 150.0,
+    "steps_max": 600,
+    "ms_mean": 81.3,
+    "dev_max_um": 0.73,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   }
+  },
+  {
+   "name": "osqp_1e-5_10000",
+   "eps": 1e-05,
+   "max_iter": 10000,
+   "note": "cvxpy defaults",
+   "path": {
+    "n": 5,
+    "steps_median": 1175,
+    "steps_max": 1175,
+    "ms_mean": 30.5,
+    "dev_max_um": 0.0,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 612.5,
+    "steps_max": 1000,
+    "ms_mean": 80.0,
+    "dev_max_um": 0.73,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   }
+  },
+  {
+   "name": "osqp_1e-7_100000",
+   "eps": 1e-07,
+   "max_iter": 100000,
+   "note": "",
+   "path": {
+    "n": 5,
+    "steps_median": 1575,
+    "steps_max": 1625,
+    "ms_mean": 35.0,
+    "dev_max_um": 0.0,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 1175.0,
+    "steps_max": 1500,
+    "ms_mean": 86.4,
+    "dev_max_um": 0.02,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   }
+  },
+  {
+   "name": "osqp_1e-9_400000",
+   "eps": 1e-09,
+   "max_iter": 400000,
+   "note": "",
+   "path": {
+    "n": 5,
+    "steps_median": 1950,
+    "steps_max": 2125,
+    "ms_mean": 33.8,
+    "dev_max_um": 0.0,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 201050.0,
+    "steps_max": 400000,
+    "ms_mean": 3829.9,
+    "dev_max_um": 0.0,
+    "capped": 3,
+    "statuses": [
+     "optimal",
+     "user_limit"
+    ]
+   }
+  },
+  {
+   "name": "osqp_1e-9_2000",
+   "eps": 1e-09,
+   "max_iter": 2000,
+   "note": "",
+   "path": {
+    "n": 5,
+    "steps_median": 1950,
+    "steps_max": 2000,
+    "ms_mean": 36.6,
+    "dev_max_um": 0.05,
+    "capped": 0,
+    "statuses": [
+     "optimal",
+     "optimal_inaccurate"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 2000.0,
+    "steps_max": 2000,
+    "ms_mean": 99.8,
+    "dev_max_um": 0.07,
+    "capped": 2,
+    "statuses": [
+     "optimal",
+     "optimal_inaccurate",
+     "user_limit"
+    ]
+   }
+  },
+  {
+   "name": "osqp_1e-9_500",
+   "eps": 1e-09,
+   "max_iter": 500,
+   "note": "",
+   "path": {
+    "n": 5,
+    "steps_median": 500,
+    "steps_max": 500,
+    "ms_mean": 29.0,
+    "dev_max_um": 3906.34,
+    "capped": 5,
+    "statuses": [
+     "user_limit"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 500.0,
+    "steps_max": 500,
+    "ms_mean": 79.8,
+    "dev_max_um": 167.01,
+    "capped": 5,
+    "statuses": [
+     "optimal_inaccurate",
+     "user_limit"
+    ]
+   }
+  },
+  {
+   "name": "osqp_1e-9_20000",
+   "eps": 1e-09,
+   "max_iter": 20000,
+   "note": "",
+   "path": {
+    "n": 5,
+    "steps_median": 1950,
+    "steps_max": 2125,
+    "ms_mean": 35.2,
+    "dev_max_um": 0.0,
+    "capped": 0,
+    "statuses": [
+     "optimal"
+    ]
+   },
+   "house": {
+    "n": 6,
+    "steps_median": 11050.0,
+    "steps_max": 20000,
+    "ms_mean": 257.0,
+    "dev_max_um": 0.06,
+    "capped": 3,
+    "statuses": [
+     "optimal",
+     "user_limit"
+    ]
+   }
+  }
+ ],
+ "cases": [
+  {
+   "part": "path",
+   "goal": "",
+   "method": "Dijkstra (Reference)",
+   "peak_acc": 0.089,
+   "peak_speed": 0.3248,
+   "total": 69.5,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "path",
+   "goal": "",
+   "method": "Euclidean Distance",
+   "peak_acc": 0.1171,
+   "peak_speed": 0.3716,
+   "total": 69.5,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "path",
+   "goal": "",
+   "method": "Manhattan Distance",
+   "peak_acc": 0.1168,
+   "peak_speed": 0.3676,
+   "total": 69.5,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "path",
+   "goal": "",
+   "method": "Diagonal Distance",
+   "peak_acc": 0.1168,
+   "peak_speed": 0.3676,
+   "total": 69.5,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "path",
+   "goal": "",
+   "method": "RRT*",
+   "peak_acc": 0.1243,
+   "peak_speed": 0.3626,
+   "total": 64.87,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "house",
+   "goal": "A_south_west_room",
+   "method": "Diagonal Distance",
+   "peak_acc": 0.5047,
+   "peak_speed": 0.3426,
+   "total": 49.99,
+   "over_a_pct": 6.6,
+   "breaks": true
+  },
+  {
+   "part": "house",
+   "goal": "B_middle_room",
+   "method": "Diagonal Distance",
+   "peak_acc": 0.659,
+   "peak_speed": 0.3682,
+   "total": 58.8,
+   "over_a_pct": 16.1,
+   "breaks": true
+  },
+  {
+   "part": "house",
+   "goal": "C_south_east_room",
+   "method": "Diagonal Distance",
+   "peak_acc": 0.514,
+   "peak_speed": 0.3806,
+   "total": 49.98,
+   "over_a_pct": 6.4,
+   "breaks": true
+  },
+  {
+   "part": "house",
+   "goal": "A_south_west_room",
+   "method": "RRT*",
+   "peak_acc": 0.1523,
+   "peak_speed": 0.3567,
+   "total": 46.78,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "house",
+   "goal": "B_middle_room",
+   "method": "RRT*",
+   "peak_acc": 0.1599,
+   "peak_speed": 0.356,
+   "total": 55.55,
+   "over_a_pct": 0.0,
+   "breaks": false
+  },
+  {
+   "part": "house",
+   "goal": "C_south_east_room",
+   "method": "RRT*",
+   "peak_acc": 0.1469,
+   "peak_speed": 0.3714,
+   "total": 48.46,
+   "over_a_pct": 0.0,
+   "breaks": false
+  }
+ ],
+ "images": {
+  "paths_house_diagonal_B.png": [
+   2415,
+   1207
+  ],
+  "paths_path_diagonal.png": [
+   2415,
+   1207
+  ],
+  "paths_house_rrt_B.png": [
+   2415,
+   1207
+  ],
+  "summary.png": [
+   2400,
+   1020
+  ]
+ },
+ "max_dev_converged_um": 0.73
+}

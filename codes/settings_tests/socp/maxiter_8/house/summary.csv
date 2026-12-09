@@ -1,0 +1,7 @@
+map,controller,v_max,a_max,v_ref,continuity,margin,alpha,goal,method,alpha,waypoints,refinement_rounds,total_time_s,snap_cost,trajectory_length_m,peak_speed,speed_over_pct,peak_acc,acc_over_pct,peak_axis_acc,time_in_obstacle_s,left_map,min_clearance_m,solver_status,solve_time_ms,solver,solver_iterations,osqp_iterations,solver_solves
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.5889,A_south_west_room,Diagonal Distance,1.5889,45,0,79.42,1.807,10.058,0.2156,0.0,0.1999,0.0,0.195,0.0,False,0.304,optimal,2133.6,SOCP,84,,12
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.5654,A_south_west_room,RRT*,1.5654,14,0,73.23,0.004015,9.395,0.2279,0.0,0.0621,0.0,0.0562,0.0,False,0.32,optimal,629.1,SOCP,96,,12
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.8154,B_middle_room,Diagonal Distance,1.8154,57,0,106.74,1.691,11.853,0.2028,0.0,0.2,0.0,0.1914,0.0,False,0.3,optimal,2715.2,SOCP,82,,12
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,0.8936,B_middle_room,RRT*,0.8936,16,0,49.63,0.2746,11.21,0.3985,0.0,0.2003,0.1,0.1827,0.0,False,0.3,optimal,673.1,SOCP,81,,11
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.6016,C_south_east_room,Diagonal Distance,1.6016,49,0,80.04,1.857,10.026,0.2377,0.0,0.2004,0.2,0.1848,0.0,False,0.3,optimal,2200.6,SOCP,86,,12
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,0.8574,C_south_east_room,RRT*,0.8574,12,0,41.55,0.2571,9.72,0.4332,0.0,0.1998,0.0,0.1981,0.0,False,0.35,optimal,444.2,SOCP,80,,11

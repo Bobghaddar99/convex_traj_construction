@@ -1,0 +1,4 @@
+config: tol1e-4_iter1000
+settings: --socp-tol 0.0001 --samples 20 --alpha-tol 0.001 --socp-max-iter 1000
+command (run in /home/ibrahim/Desktop/convex/codes/path_search):
+  python socp_any_map.py /home/ibrahim/Desktop/convex/codes/path_search/results/grid_map_1.txt --repeats 1 --socp-tol 0.0001 --samples 20 --alpha-tol 0.001 --socp-max-iter 1000 --out /home/ibrahim/Desktop/convex/codes/settings_tests/socp/tol1e-4_iter1000/path

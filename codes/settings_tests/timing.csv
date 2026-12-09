@@ -1,0 +1,17 @@
+test,part,settings,returncode,wall_time_s
+1_default,path_qp,(defaults),0,3.3
+1_default,path_socp,(defaults),0,5.8
+1_default,house_qp,(defaults),0,91.0
+1_default,house_socp,(defaults),0,35.0
+2_qp_clarabel,path_qp,--qp-solver clarabel,0,3.2
+2_qp_clarabel,path_socp,--qp-solver clarabel,0,6.1
+2_qp_clarabel,house_qp,--qp-solver clarabel,0,5.9
+2_qp_clarabel,house_socp,--qp-solver clarabel,0,37.2
+3_socp_strict,path_qp,--samples 40 --alpha-tol 1e-4,0,3.3
+3_socp_strict,path_socp,--samples 40 --alpha-tol 1e-4,0,10.0
+3_socp_strict,house_qp,--samples 40 --alpha-tol 1e-4,0,96.5
+3_socp_strict,house_socp,--samples 40 --alpha-tol 1e-4,0,90.5
+4_loose_fast,path_qp,--clarabel-tol 1e-5 --osqp-eps 1e-5 --samples 10,0,3.6
+4_loose_fast,path_socp,--clarabel-tol 1e-5 --osqp-eps 1e-5 --samples 10,0,5.4
+4_loose_fast,house_qp,--clarabel-tol 1e-5 --osqp-eps 1e-5 --samples 10,0,6.0
+4_loose_fast,house_socp,--clarabel-tol 1e-5 --osqp-eps 1e-5 --samples 10,0,22.9

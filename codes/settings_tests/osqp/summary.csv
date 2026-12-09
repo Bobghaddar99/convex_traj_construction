@@ -1,0 +1,78 @@
+part,goal,method,config,status,steps,solve_time_ms,max_deviation_cm,peak_acc,peak_speed,total_time_s,time_over_a_pct,breaks_limit
+path,,Dijkstra (Reference),osqp_1e-3_4000,optimal,225,34.6,0.0,0.089,0.3248,69.5,0.0,False
+path,,Dijkstra (Reference),osqp_1e-5_10000,optimal,1175,36.4,0.0,0.089,0.3248,69.5,0.0,False
+path,,Dijkstra (Reference),osqp_1e-7_100000,optimal,1600,38.4,0.0,0.089,0.3248,69.5,0.0,False
+path,,Dijkstra (Reference),osqp_1e-9_400000,optimal,2025,41.0,0.0,0.089,0.3248,69.5,0.0,False
+path,,Dijkstra (Reference),osqp_1e-9_2000,optimal_inaccurate,2000,44.7,3e-06,0.089,0.3248,69.5,0.0,False
+path,,Dijkstra (Reference),osqp_1e-9_500,user_limit,500,33.7,0.390634,0.0897,0.3248,69.5,0.0,False
+path,,Dijkstra (Reference),osqp_1e-9_20000,optimal,2025,41.2,0.0,0.089,0.3248,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-3_4000,optimal,225,27.8,0.0,0.1171,0.3716,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-5_10000,optimal,1150,29.8,0.0,0.1171,0.3716,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-7_100000,optimal,1625,31.9,0.0,0.1171,0.3716,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-9_400000,optimal,2125,33.2,0.0,0.1171,0.3716,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-9_2000,optimal_inaccurate,2000,35.2,5e-06,0.1171,0.3716,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-9_500,user_limit,500,27.9,0.183042,0.1173,0.3718,69.5,0.0,False
+path,,Euclidean Distance,osqp_1e-9_20000,optimal,2125,34.7,0.0,0.1171,0.3716,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-3_4000,optimal,250,28.0,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-5_10000,optimal,1175,28.7,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-7_100000,optimal,1575,37.9,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-9_400000,optimal,1950,31.4,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-9_2000,optimal,1950,34.7,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-9_500,user_limit,500,27.7,0.124938,0.1171,0.368,69.5,0.0,False
+path,,Manhattan Distance,osqp_1e-9_20000,optimal,1950,33.8,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-3_4000,optimal,250,27.0,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-5_10000,optimal,1175,29.4,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-7_100000,optimal,1575,31.3,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-9_400000,optimal,1950,32.4,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-9_2000,optimal,1950,34.1,0.0,0.1168,0.3676,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-9_500,user_limit,500,28.1,0.124938,0.1171,0.368,69.5,0.0,False
+path,,Diagonal Distance,osqp_1e-9_20000,optimal,1950,34.1,0.0,0.1168,0.3676,69.5,0.0,False
+path,,RRT*,osqp_1e-3_4000,optimal,300,27.5,0.0,0.1243,0.3626,64.87,0.0,False
+path,,RRT*,osqp_1e-5_10000,optimal,975,28.2,0.0,0.1243,0.3626,64.87,0.0,False
+path,,RRT*,osqp_1e-7_100000,optimal,1450,35.4,0.0,0.1243,0.3626,64.87,0.0,False
+path,,RRT*,osqp_1e-9_400000,optimal,1925,31.2,0.0,0.1243,0.3626,64.87,0.0,False
+path,,RRT*,osqp_1e-9_2000,optimal,1925,34.5,0.0,0.1243,0.3626,64.87,0.0,False
+path,,RRT*,osqp_1e-9_500,user_limit,500,27.7,0.032972,0.1244,0.3627,64.87,0.0,False
+path,,RRT*,osqp_1e-9_20000,optimal,1925,32.3,0.0,0.1243,0.3626,64.87,0.0,False
+house,A_south_west_room,Diagonal Distance,osqp_1e-3_4000,optimal,150,115.7,2e-06,0.5047,0.3426,49.99,6.6,True
+house,A_south_west_room,Diagonal Distance,osqp_1e-5_10000,optimal,200,107.0,2e-06,0.5047,0.3426,49.99,6.6,True
+house,A_south_west_room,Diagonal Distance,osqp_1e-7_100000,optimal,325,117.1,2e-06,0.5047,0.3426,49.99,6.6,True
+house,A_south_west_room,Diagonal Distance,osqp_1e-9_400000,user_limit,400000,7506.9,0.0,0.5047,0.3426,49.99,6.6,True
+house,A_south_west_room,Diagonal Distance,osqp_1e-9_2000,user_limit,2000,146.6,1e-06,0.5047,0.3426,49.99,6.6,True
+house,A_south_west_room,Diagonal Distance,osqp_1e-9_500,user_limit,500,117.1,3e-06,0.5047,0.3426,49.99,6.6,True
+house,A_south_west_room,Diagonal Distance,osqp_1e-9_20000,user_limit,20000,475.2,6e-06,0.5047,0.3426,49.99,6.6,True
+house,B_middle_room,Diagonal Distance,osqp_1e-3_4000,optimal,600,139.6,7.3e-05,0.659,0.3682,58.8,16.1,True
+house,B_middle_room,Diagonal Distance,osqp_1e-5_10000,optimal,1000,144.0,7.3e-05,0.659,0.3682,58.8,16.1,True
+house,B_middle_room,Diagonal Distance,osqp_1e-7_100000,optimal,1500,155.8,2e-06,0.659,0.3682,58.8,16.1,True
+house,B_middle_room,Diagonal Distance,osqp_1e-9_400000,user_limit,400000,8832.8,0.0,0.659,0.3682,58.8,16.1,True
+house,B_middle_room,Diagonal Distance,osqp_1e-9_2000,user_limit,2000,169.3,7e-06,0.659,0.3682,58.8,16.1,True
+house,B_middle_room,Diagonal Distance,osqp_1e-9_500,user_limit,500,133.5,0.014082,0.659,0.3682,58.8,16.0,True
+house,B_middle_room,Diagonal Distance,osqp_1e-9_20000,user_limit,20000,519.6,3e-06,0.659,0.3682,58.8,16.1,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-3_4000,optimal,150,112.1,3e-06,0.514,0.3806,49.98,6.4,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-5_10000,optimal,225,105.6,3e-06,0.514,0.3806,49.98,6.4,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-7_100000,optimal,300,112.2,2e-06,0.514,0.3806,49.98,6.4,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-9_400000,user_limit,400000,6499.4,0.0,0.514,0.3806,49.98,6.4,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-9_2000,optimal_inaccurate,2000,141.8,4e-06,0.514,0.3806,49.98,6.4,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-9_500,optimal_inaccurate,500,110.2,2e-06,0.514,0.3806,49.98,6.4,True
+house,C_south_east_room,Diagonal Distance,osqp_1e-9_20000,user_limit,20000,408.3,3e-06,0.514,0.3806,49.98,6.4,True
+house,A_south_west_room,RRT*,osqp_1e-3_4000,optimal,100,54.2,0.0,0.1523,0.3567,46.78,0.0,False
+house,A_south_west_room,RRT*,osqp_1e-5_10000,optimal,725,57.5,0.0,0.1523,0.3567,46.78,0.0,False
+house,A_south_west_room,RRT*,osqp_1e-7_100000,optimal,1450,63.8,0.0,0.1523,0.3567,46.78,0.0,False
+house,A_south_west_room,RRT*,osqp_1e-9_400000,optimal,2100,60.4,0.0,0.1523,0.3567,46.78,0.0,False
+house,A_south_west_room,RRT*,osqp_1e-9_2000,optimal_inaccurate,2000,63.0,1e-06,0.1523,0.3567,46.78,0.0,False
+house,A_south_west_room,RRT*,osqp_1e-9_500,user_limit,500,54.3,0.016701,0.1523,0.3566,46.78,0.0,False
+house,A_south_west_room,RRT*,osqp_1e-9_20000,optimal,2100,63.9,0.0,0.1523,0.3567,46.78,0.0,False
+house,B_middle_room,RRT*,osqp_1e-3_4000,optimal,150,38.0,0.0,0.1599,0.356,55.55,0.0,False
+house,B_middle_room,RRT*,osqp_1e-5_10000,optimal,700,38.6,0.0,0.1599,0.356,55.55,0.0,False
+house,B_middle_room,RRT*,osqp_1e-7_100000,optimal,1250,40.7,0.0,0.1599,0.356,55.55,0.0,False
+house,B_middle_room,RRT*,osqp_1e-9_400000,optimal,1850,45.2,0.0,0.1599,0.356,55.55,0.0,False
+house,B_middle_room,RRT*,osqp_1e-9_2000,optimal,1850,44.9,0.0,0.1599,0.356,55.55,0.0,False
+house,B_middle_room,RRT*,osqp_1e-9_500,user_limit,500,36.3,0.004534,0.1599,0.356,55.55,0.0,False
+house,B_middle_room,RRT*,osqp_1e-9_20000,optimal,1850,43.3,0.0,0.1599,0.356,55.55,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-3_4000,optimal,125,28.3,0.0,0.1469,0.3714,48.46,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-5_10000,optimal,525,27.5,0.0,0.1469,0.3714,48.46,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-7_100000,optimal,1100,28.6,0.0,0.1469,0.3714,48.46,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-9_400000,optimal,1650,34.5,0.0,0.1469,0.3714,48.46,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-9_2000,optimal,1650,33.0,0.0,0.1469,0.3714,48.46,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-9_500,user_limit,500,27.5,0.002252,0.1469,0.3714,48.46,0.0,False
+house,C_south_east_room,RRT*,osqp_1e-9_20000,optimal,1650,31.8,0.0,0.1469,0.3714,48.46,0.0,False

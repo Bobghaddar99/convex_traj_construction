@@ -1,0 +1,10 @@
+solver settings changed: osqp_eps=1e-05, clarabel_tol=1e-05, samples=10
+grid_map_1: 10 x 10 cells, start (0, 0), goal (9, 9); QP: T = 1 * d / 0.2 m/s, |vx|,|vy| <= 0.5, |ax|,|ay| <= 0.2 at junctions, continuity 3
+
+Dijkstra (Reference)     69.5 s  peak |v| 0.325  peak |a| 0.089  refined 0x  collision-free, within limits
+Euclidean Distance       69.5 s  peak |v| 0.372  peak |a| 0.117  refined 0x  collision-free, within limits
+Manhattan Distance       69.5 s  peak |v| 0.368  peak |a| 0.117  refined 0x  collision-free, within limits
+Diagonal Distance        69.5 s  peak |v| 0.368  peak |a| 0.117  refined 0x  collision-free, within limits
+RRT*                     64.9 s  peak |v| 0.363  peak |a| 0.124  refined 0x  collision-free, within limits
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/4_loose_fast/path_qp

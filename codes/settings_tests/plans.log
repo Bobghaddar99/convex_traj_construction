@@ -1,0 +1,21 @@
+map /home/ibrahim/Desktop/convex/codes/turtlebot3_house_slam/maps/turtlebot3_house.yaml: 300 x 214 px at 0.05 m; grid 75 x 53 cells of 0.2 m; clearance 0.3 m; goals: A_south_west_room, B_middle_room, C_south_east_room
+
+A_south_west_room    Dijkstra (Reference)     9.88 m   45 waypoints   1183 nodes      4.13 ms  clearance 0.35 m
+A_south_west_room    Euclidean Distance       9.88 m   45 waypoints    352 nodes      1.42 ms  clearance 0.35 m
+A_south_west_room    Manhattan Distance       9.88 m   45 waypoints    216 nodes      0.98 ms  clearance 0.35 m
+A_south_west_room    Diagonal Distance        9.88 m   45 waypoints    309 nodes      1.29 ms  clearance 0.35 m
+A_south_west_room    RRT*                     9.36 m   14 waypoints   2756 nodes   1745.32 ms  clearance 0.32 m
+
+B_middle_room        Dijkstra (Reference)    11.70 m   57 waypoints   1425 nodes      4.87 ms  clearance 0.30 m
+B_middle_room        Euclidean Distance      11.70 m   57 waypoints    788 nodes      3.15 ms  clearance 0.30 m
+B_middle_room        Manhattan Distance      11.70 m   57 waypoints    726 nodes      2.85 ms  clearance 0.30 m
+B_middle_room        Diagonal Distance       11.70 m   57 waypoints    743 nodes      2.97 ms  clearance 0.30 m
+B_middle_room        RRT*                    11.11 m   16 waypoints   2690 nodes   1771.04 ms  clearance 0.28 m
+
+C_south_east_room    Dijkstra (Reference)    10.01 m   49 waypoints   1206 nodes      4.11 ms  clearance 0.30 m
+C_south_east_room    Euclidean Distance      10.01 m   49 waypoints    232 nodes      0.90 ms  clearance 0.30 m
+C_south_east_room    Manhattan Distance      10.01 m   49 waypoints     49 nodes      0.21 ms  clearance 0.35 m
+C_south_east_room    Diagonal Distance       10.01 m   49 waypoints    185 nodes      0.80 ms  clearance 0.35 m
+C_south_east_room    RRT*                     9.69 m   12 waypoints   2804 nodes   1737.72 ms  clearance 0.35 m
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/plans

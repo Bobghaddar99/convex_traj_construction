@@ -1,0 +1,14 @@
+/home/ibrahim/Desktop/convex/codes/trajectory/adaptive_time.py:121: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  self.problem.solve(solver=cp.CLARABEL, warm_start=True, **CLARABEL_SETTINGS)
+turtlebot3_house: SOCP, limits |v| <= 0.5, |a| <= 0.2, v_ref 0.2; waypoints from /home/ibrahim/Desktop/convex/codes/settings_tests/plans
+
+A_south_west_room    Diagonal Distance      alpha 1.570    78.5 s  peak |v| 0.227  |a| 0.201  refined 0x  clearance 0.30 m  at the limit (+0.4% between checked points)
+A_south_west_room    RRT*                   alpha 0.863    40.4 s  peak |v| 0.420  |a| 0.201  refined 0x  clearance 0.32 m  at the limit (+0.3% between checked points)
+
+B_middle_room        Diagonal Distance      alpha 1.797   105.7 s  peak |v| 0.207  |a| 0.201  refined 0x  clearance 0.30 m  at the limit (+0.3% between checked points)
+B_middle_room        RRT*                   alpha 0.885    49.1 s  peak |v| 0.412  |a| 0.201  refined 0x  clearance 0.30 m  at the limit (+0.3% between checked points)
+
+C_south_east_room    Diagonal Distance      alpha 1.584    79.2 s  peak |v| 0.237  |a| 0.201  refined 0x  clearance 0.30 m  at the limit (+0.3% between checked points)
+C_south_east_room    RRT*                   alpha 0.855    41.4 s  peak |v| 0.435  |a| 0.201  refined 0x  clearance 0.35 m  at the limit (+0.4% between checked points)
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/socp/tol1e-4_iter1000/house

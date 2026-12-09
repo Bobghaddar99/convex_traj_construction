@@ -1,0 +1,24 @@
+/home/ibrahim/Desktop/convex/codes/trajectory/adaptive_time.py:120: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  self.problem.solve(solver=cp.CLARABEL, warm_start=True, **CLARABEL_SETTINGS)
+solver settings changed: alpha_tol=0.0001, samples=40
+turtlebot3_house: SOCP, limits |v| <= 0.5, |a| <= 0.2, v_ref 0.2; waypoints from /home/ibrahim/Desktop/convex/codes/settings_tests/plans
+
+A_south_west_room    Dijkstra (Reference)   alpha 1.572    78.7 s  peak |v| 0.228  |a| 0.200  refined 0x  clearance 0.35 m  at the limit (+0.1% between checked points)
+A_south_west_room    Euclidean Distance     alpha 1.572    78.6 s  peak |v| 0.228  |a| 0.200  refined 0x  clearance 0.35 m  at the limit (+0.1% between checked points)
+A_south_west_room    Manhattan Distance     alpha 1.572    78.6 s  peak |v| 0.228  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+A_south_west_room    Diagonal Distance      alpha 1.572    78.6 s  peak |v| 0.228  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+A_south_west_room    RRT*                   alpha 0.864    40.4 s  peak |v| 0.423  |a| 0.200  refined 0x  clearance 0.32 m  at the limit (+0.1% between checked points)
+
+B_middle_room        Dijkstra (Reference)   alpha 1.799   105.9 s  peak |v| 0.206  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+B_middle_room        Euclidean Distance     alpha 1.799   105.8 s  peak |v| 0.206  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+B_middle_room        Manhattan Distance     alpha 1.799   105.8 s  peak |v| 0.206  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+B_middle_room        Diagonal Distance      alpha 1.799   105.8 s  peak |v| 0.206  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+B_middle_room        RRT*                   alpha 0.886    49.2 s  peak |v| 0.413  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+
+C_south_east_room    Dijkstra (Reference)   alpha 1.799    90.2 s  peak |v| 0.206  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+C_south_east_room    Euclidean Distance     alpha 1.799    90.2 s  peak |v| 0.206  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+C_south_east_room    Manhattan Distance     alpha 1.585    79.2 s  peak |v| 0.238  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+C_south_east_room    Diagonal Distance      alpha 1.585    79.2 s  peak |v| 0.238  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+C_south_east_room    RRT*                   alpha 0.853    41.4 s  peak |v| 0.432  |a| 0.200  refined 0x  clearance 0.30 m  at the limit (+0.1% between checked points)
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/3_socp_strict/house_socp

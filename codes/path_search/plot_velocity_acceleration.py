@@ -33,7 +33,11 @@ V_MAX, W_MAX, A_MAX, DW_MAX = dwa.TABLE3_KINEMATIC[:4]
 def load(path):
     map_id, seed = map(int, re.search(r"map(\d+)_seed(\d+)_trajectory", path).groups())
     log = np.loadtxt(path, delimiter=",", skiprows=1, ndmin=2)
-    wp = np.loadtxt(os.path.join(common.OUT, f"map{map_id}_seed{seed}_waypoints.csv"),
+    # waypoints next to the trajectory (any --out folder of dwa_random_maps.py);
+    # dwa_pure_tuned/ has none of its own and uses the same maps as dwa_random/
+    name = f"map{map_id}_seed{seed}_waypoints.csv"
+    local = os.path.join(os.path.dirname(path), name)
+    wp = np.loadtxt(local if os.path.exists(local) else os.path.join(common.OUT, name),
                     delimiter=",", skiprows=1)
     t, x, y, yaw, v, w = log[:, :6].T
     # the position update of a step uses the yaw from before that step

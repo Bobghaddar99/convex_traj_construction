@@ -1,0 +1,12 @@
+/home/ibrahim/Desktop/convex/codes/trajectory/adaptive_time.py:121: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  self.problem.solve(solver=cp.CLARABEL, warm_start=True, **CLARABEL_SETTINGS)
+solver settings changed: clarabel_max_iter=20
+grid_map_1: 10 x 10 cells, start (0, 0), goal (9, 9); SOCP: ||v|| <= 0.5, ||a|| <= 0.2 along every segment, T = alpha * d / 0.2 m/s (nominal), smallest feasible alpha
+
+Dijkstra (Reference)   alpha 0.6602    45.9 s  peak |v| 0.499  peak |a| 0.201  refined 0x  at the limit (+0.4% between checked points)
+Euclidean Distance     alpha 0.7607    52.9 s  peak |v| 0.475  peak |a| 0.201  refined 0x  at the limit (+0.3% between checked points)
+Manhattan Distance     alpha 0.7588    52.7 s  peak |v| 0.477  peak |a| 0.201  refined 0x  at the limit (+0.3% between checked points)
+Diagonal Distance      alpha 0.7588    52.7 s  peak |v| 0.477  peak |a| 0.201  refined 0x  at the limit (+0.3% between checked points)
+RRT*                   alpha 0.7822    50.7 s  peak |v| 0.464  peak |a| 0.201  refined 0x  at the limit (+0.3% between checked points)
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/socp/maxiter_20/path

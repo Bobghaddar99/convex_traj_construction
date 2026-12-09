@@ -1,0 +1,4 @@
+config: osqp_1e-7_100000
+settings: --qp-solver osqp-only --osqp-eps 1e-07 --osqp-max-iter 100000
+command (run in /home/ibrahim/Desktop/convex/codes/turtlebot3_house_slam/nav2):
+  python qp_house.py --plans /home/ibrahim/Desktop/convex/codes/settings_tests/plans --algorithms diagonal rrt --qp-solver osqp-only --osqp-eps 1e-07 --osqp-max-iter 100000 --out /home/ibrahim/Desktop/convex/codes/settings_tests/osqp/osqp_1e-7_100000/house

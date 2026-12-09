@@ -1,0 +1,12 @@
+turtlebot3_house: QP, limits |v| <= 0.5, |a| <= 0.2, v_ref 0.2; waypoints from /home/ibrahim/Desktop/convex/codes/settings_tests/plans
+
+A_south_west_room    Diagonal Distance        50.0 s  peak |v| 0.343  |a| 0.505  refined 0x  clearance 0.30 m  over limit: |v| +0.0%, |a| +152.4%
+A_south_west_room    RRT*                     46.8 s  peak |v| 0.357  |a| 0.152  refined 0x  clearance 0.32 m  collision-free, within limits
+
+B_middle_room        Diagonal Distance        58.8 s  peak |v| 0.368  |a| 0.659  refined 0x  clearance 0.30 m  over limit: |v| +0.0%, |a| +229.5%
+B_middle_room        RRT*                     55.5 s  peak |v| 0.356  |a| 0.160  refined 0x  clearance 0.30 m  collision-free, within limits
+
+C_south_east_room    Diagonal Distance        50.0 s  peak |v| 0.381  |a| 0.514  refined 0x  clearance 0.30 m  over limit: |v| +0.0%, |a| +157.0%
+C_south_east_room    RRT*                     48.5 s  peak |v| 0.371  |a| 0.147  refined 0x  clearance 0.35 m  collision-free, within limits
+
+written to /home/ibrahim/Desktop/convex/codes/settings_tests/osqp/osqp_1e-9_400000/house

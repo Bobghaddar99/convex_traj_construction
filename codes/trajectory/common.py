@@ -50,7 +50,7 @@ def constant_speed_timing(waypoints, speed):
 
 # --------------------------------------------------------------------------- the QP
 def solve_min_snap(waypoints, durations, v_max, a_max, continuity=3,
-                   solver=cp.CLARABEL, **solver_options):
+                   solver=cp.CLARABEL, accept_limit=False, **solver_options):
     """Minimum-snap QP of the OTPWR paper (Luo et al. 2024, Eqs. 10-32).
 
     Each segment i uses its own local time t in [0, durations[i]].
@@ -97,7 +97,10 @@ def solve_min_snap(waypoints, durations, v_max, a_max, continuity=3,
 
     problem = cp.Problem(cp.Minimize(cost), constraints)
     problem.solve(solver=solver, **solver_options)
-    if problem.status not in (cp.OPTIMAL, cp.OPTIMAL_INACCURATE):
+    # accept_limit: keep the solver's last iterate when it stopped at its step or time cap
+    # (used to show what OSQP gives with a given max_iter; off by default)
+    ok = (cp.OPTIMAL, cp.OPTIMAL_INACCURATE) + ((cp.USER_LIMIT,) if accept_limit else ())
+    if problem.status not in ok or any(c.value is None for c in C):
         raise RuntimeError(f"Solver finished with status {problem.status}.")
     return np.stack([c.value for c in C]), problem
 

@@ -46,6 +46,10 @@ GUESS_ACCEL = 0.20            # m/s^2
 NOMINAL_SPEED = 0.20          # m/s, default SOCP timing: Tbar_i = d_i / NOMINAL_SPEED (same as the QP)
 SAMPLES_PER_SEGMENT = 20
 ALPHA_TOL = 1e-3
+# Clarabel settings of every SOCP solve (path_search/solver_settings.py can change them; cvxpy keeps
+# settings between solves of one problem, so the whole set is passed every time)
+CLARABEL_SETTINGS = dict(tol_gap_abs=1e-8, tol_feas=1e-8, tol_gap_rel=1e-8)
+STATS = dict(solves=0, steps=0)       # every SOCP solve and its solver steps (read by socp_any_map.py)
 MAX_ALPHA = 128.0
 
 EXAMPLE_WAYPOINTS = np.array([[0.0, 0.0], [0.4, 0.0], [0.8, 0.35], [1.2, 0.35], [1.6, 0.0]])
@@ -114,9 +118,10 @@ class TimeScaledMinSnap:
         self.v_bound.value = self.v_max * alpha
         self.a_bound.value = self.a_max * alpha ** 2
         try:
-            self.problem.solve(solver=cp.CLARABEL, warm_start=True,
-                               tol_gap_abs=1e-8, tol_feas=1e-8, tol_gap_rel=1e-8)
+            self.problem.solve(solver=cp.CLARABEL, warm_start=True, **CLARABEL_SETTINGS)
             status = self.problem.status
+            STATS["solves"] += 1
+            STATS["steps"] += self.problem.solver_stats.num_iters or 0
         except cp.SolverError:
             status = "solver_error"
         print(f"  limits at {self.limits_at:9s} alpha={alpha:.6f}  "

@@ -1,0 +1,16 @@
+map,controller,v_max,a_max,v_ref,continuity,margin,alpha,goal,method,alpha,waypoints,refinement_rounds,total_time_s,snap_cost,trajectory_length_m,peak_speed,speed_over_pct,peak_acc,acc_over_pct,peak_axis_acc,time_in_obstacle_s,left_map,min_clearance_m,solver_status,solve_time_ms
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.5703,A_south_west_room,Dijkstra (Reference),1.5703,45,0,78.66,2.903,10.126,0.2272,0.0,0.2007,0.4,0.1958,0.0,False,0.35,optimal,2185.1
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.5703,A_south_west_room,Euclidean Distance,1.5703,45,0,78.49,3.213,10.105,0.2272,0.0,0.2007,0.4,0.1958,0.0,False,0.35,optimal,2086.7
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.5703,A_south_west_room,Manhattan Distance,1.5703,45,0,78.49,3.483,10.044,0.2273,0.0,0.2007,0.4,0.1956,0.0,False,0.304,optimal,2322.8
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.5703,A_south_west_room,Diagonal Distance,1.5703,45,0,78.49,3.224,10.089,0.2272,0.0,0.2007,0.4,0.1958,0.0,False,0.304,optimal,2102.4
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,0.8633,A_south_west_room,RRT*,0.8633,14,0,40.39,0.4692,9.4,0.4205,0.0,0.2007,0.3,0.1816,0.0,False,0.316,optimal,590.0
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.7969,B_middle_room,Dijkstra (Reference),1.7969,57,0,105.84,2.918,11.959,0.2069,0.0,0.2007,0.3,0.1918,0.0,False,0.3,optimal,2732.1
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.7969,B_middle_room,Euclidean Distance,1.7969,57,0,105.65,3.34,11.956,0.2069,0.0,0.2007,0.3,0.1918,0.0,False,0.3,optimal,2677.6
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.7969,B_middle_room,Manhattan Distance,1.7969,57,0,105.65,2.976,11.874,0.2051,0.0,0.2007,0.3,0.1919,0.0,False,0.3,optimal,2692.3
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.7969,B_middle_room,Diagonal Distance,1.7969,57,0,105.65,3.036,11.935,0.2069,0.0,0.2007,0.3,0.1918,0.0,False,0.3,optimal,2738.4
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,0.8848,B_middle_room,RRT*,0.8848,16,0,49.15,0.5356,11.222,0.4118,0.0,0.2007,0.3,0.1885,0.0,False,0.3,optimal,658.6
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.7969,C_south_east_room,Dijkstra (Reference),1.7969,49,0,90.1,3.14,10.171,0.2069,0.0,0.2007,0.3,0.1918,0.0,False,0.3,optimal,2336.0
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.7969,C_south_east_room,Euclidean Distance,1.7969,49,0,90.1,3.163,10.189,0.2069,0.0,0.2007,0.3,0.1918,0.0,False,0.3,optimal,2309.9
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.584,C_south_east_room,Manhattan Distance,1.584,49,0,79.16,2.838,10.047,0.2371,0.0,0.2007,0.3,0.1885,0.0,False,0.3,optimal,2557.7
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,1.584,C_south_east_room,Diagonal Distance,1.584,49,0,79.16,2.838,10.047,0.2371,0.0,0.2007,0.3,0.1885,0.0,False,0.3,optimal,2533.7
+turtlebot3_house,SOCP,0.5,0.2,0.2,3,0.15,0.8516,C_south_east_room,RRT*,0.8516,12,0,41.26,0.3271,9.731,0.4246,0.0,0.2007,0.4,0.1999,0.0,False,0.3,optimal,472.5

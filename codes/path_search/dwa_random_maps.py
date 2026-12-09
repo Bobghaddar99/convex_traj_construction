@@ -1,38 +1,4 @@
-"""
-Diagonal A* + DWA on random 10 x 10 m grid maps (Sections 5.1 and 5.2 of Luo et al. 2024).
 
-Pipeline, for every map:
-    1. random map       replicate_5_1.random_grid_map (same size, density and corner-cutting rule)
-    2. waypoints        Diagonal-distance A*, Eq. (8)-(9) with p = 0.001
-    3. trajectory       DWA through the waypoints, one after the other (dwa_matlab_port.run_waypoints)
-    4. checks           goal reached?  collisions?  left the map?  speed and acceleration?
-
-No algorithm is implemented or modified here: search and DWA are imported from the existing scripts.
-
-Maps: seeds 1 and 30 are the two maps of replicate_5_1.py; seeds 2, 3, 4, 5 are four more.
-
-DWA settings (those used to reproduce the paper's Fig. 9):
-    Table 3 of the paper     v <= 2 m/s, |w| <= 0.35 rad/s, 0.5 m/s^2, 0.87 rad/s^2,
-                             steps 0.02 m/s and 0.017 rad/s, dt = 0.1 s, 5000 steps
-    not given in the paper   weights [heading, distance, velocity] = [0.1, 0.2, 0.1],
-                             prediction 3.0 s, obstacle R = 0.5 m, reach = 0.37 m, MATLAB range rounding
-
-Two checks run before anything is written:
-    * DWA on the Fig. 9 map must equal results/sweep/matlab_reach0.37.csv at every step
-    * seeds 1 and 30 must give exactly results/grid_map_{1,2}.txt
-
-Outputs, in results/dwa_random/:
-    summary.csv                  one row per map
-    overview.png                 all trajectories
-    mapN_seedS.png               trajectory, v(t) and w(t)
-    mapN_seedS_map.txt           occupancy grid, top row = highest y
-    mapN_seedS_waypoints.csv     A* waypoints in metres (the input for the QP as well)
-    mapN_seedS_trajectory.csv    t, x, y, yaw, v, w, index of the current waypoint
-
-Usage:
-    python dwa_random_maps.py
-    python dwa_random_maps.py --seeds 1 30 2 3 4 5 --reach 0.37
-"""
 import argparse
 import csv
 import json
@@ -91,9 +57,9 @@ def evaluate(occ, wp, ob, log, reach):
     hit = dwa.norm2(x[-1] - wp[last, 0], y[-1] - wp[last, 1]) < reach
     reached = last - 1 + int(hit)
 
-    # an obstacle fills its whole 1 m cell
+    # an obstacle fills its whole 1 m cell; the map is occ.shape = (rows = y, columns = x) cells
     i, j = np.floor(y).astype(int), np.floor(x).astype(int)
-    inside = (x >= 0) & (x < SIZE) & (y >= 0) & (y < SIZE)
+    inside = (x >= 0) & (x < occ.shape[1]) & (y >= 0) & (y < occ.shape[0])
     in_obstacle = np.zeros(len(x), bool)
     in_obstacle[inside] = occ[i[inside], j[inside]] == 1
     centre_dist = np.hypot(x[:, None] - ob[:, 0], y[:, None] - ob[:, 1]).min(axis=1)
@@ -131,19 +97,22 @@ def verdict(m):
 def draw_map(ax, r):
     for cy, cx in zip(*np.nonzero(r["occ"])):
         ax.add_patch(Rectangle((cx + .04, cy + .04), .92, .92, color=GREEN, alpha=.55, lw=0))
-    ax.add_patch(Rectangle((0, 0), SIZE, SIZE, fill=False, ec=MUTED, lw=1))
+    height, width = r["occ"].shape
+    ax.add_patch(Rectangle((0, 0), width, height, fill=False, ec=MUTED, lw=1))
     wp, log, bad = r["wp"], r["log"], r["bad"]
     ax.plot(wp[:, 0], wp[:, 1], ":", c=MUTED, lw=1)
-    ax.plot(wp[:, 0], wp[:, 1], "o", mfc="none", mec=INK, ms=6, label="Diagonal A* waypoints", zorder=4)
+    ax.plot(wp[:, 0], wp[:, 1], "o", mfc="none", mec=INK, ms=6, label=r.get("wp_label", "Diagonal A* waypoints"),
+            zorder=4)
     ax.plot(np.r_[wp[0, 0], log[:, 1]], np.r_[wp[0, 1], log[:, 2]], c=ORANGE, lw=1.8,
             label="DWA trajectory", zorder=3)
     ax.plot(log[bad, 1], log[bad, 2], "x", c="#d03b3b", ms=4, label="inside obstacle cell", zorder=5)
     ax.plot(*wp[0], "*", c=BLUE, ms=16, label="start", zorder=6)
     ax.plot(*wp[-1], "*", c=INK, ms=16, label="goal", zorder=6)
-    ax.set_xlim(-.2, SIZE + .2)  # the view stays on the map; departures are named in the title
-    ax.set_ylim(-.2, SIZE + .2)
-    ax.set_xticks(range(SIZE + 1))
-    ax.set_yticks(range(SIZE + 1))
+    ax.set_xlim(-.2, width + .2)  # the view stays on the map; departures are named in the title
+    ax.set_ylim(-.2, height + .2)
+    step = max(1, max(width, height) // 10)
+    ax.set_xticks(range(0, width + 1, step))
+    ax.set_yticks(range(0, height + 1, step))
     ax.set_aspect("equal")
     ax.grid(color=GRID, lw=.5)
     ax.set_axisbelow(True)

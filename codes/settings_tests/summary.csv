@@ -1,0 +1,161 @@
+test,part,goal,method,alpha,total_time_s,peak_speed,peak_acc,acc_over_pct,solve_time_ms
+1_default,path_qp,grid_map_1,Dijkstra (Reference),1.0,69.5,0.3248,0.089,0.0,41.4
+1_default,path_qp,grid_map_1,Euclidean Distance,1.0,69.5,0.3716,0.1171,0.0,33.9
+1_default,path_qp,grid_map_1,Manhattan Distance,1.0,69.5,0.3676,0.1168,0.0,32.2
+1_default,path_qp,grid_map_1,Diagonal Distance,1.0,69.5,0.3676,0.1168,0.0,35.6
+1_default,path_qp,grid_map_1,RRT*,1.0,64.87,0.3626,0.1243,0.0,32.4
+1_default,path_socp,grid_map_1,Dijkstra (Reference),0.6582,45.74,0.5002,0.2005,0.3,653.8
+1_default,path_socp,grid_map_1,Euclidean Distance,0.7598,52.8,0.4788,0.2007,0.3,526.8
+1_default,path_socp,grid_map_1,Manhattan Distance,0.7588,52.73,0.4772,0.2007,0.3,521.1
+1_default,path_socp,grid_map_1,Diagonal Distance,0.7588,52.73,0.4772,0.2007,0.3,497.4
+1_default,path_socp,grid_map_1,RRT*,0.7822,50.74,0.4642,0.2007,0.3,541.3
+1_default,house_qp,A_south_west_room,Dijkstra (Reference),1.0,50.09,0.3426,0.5047,152.4,6201.5
+1_default,house_qp,A_south_west_room,Euclidean Distance,1.0,49.99,0.3426,0.5047,152.4,6160.1
+1_default,house_qp,A_south_west_room,Manhattan Distance,1.0,49.99,0.3415,0.5055,152.8,6928.5
+1_default,house_qp,A_south_west_room,Diagonal Distance,1.0,49.99,0.3426,0.5047,152.4,7558.7
+1_default,house_qp,A_south_west_room,RRT*,1.0,46.78,0.3567,0.1523,0.0,37.6
+1_default,house_qp,B_middle_room,Dijkstra (Reference),1.0,58.9,0.3682,0.659,229.5,8694.2
+1_default,house_qp,B_middle_room,Euclidean Distance,1.0,58.8,0.4479,0.9002,350.1,7643.3
+1_default,house_qp,B_middle_room,Manhattan Distance,1.0,58.8,0.3689,0.6589,229.4,9433.2
+1_default,house_qp,B_middle_room,Diagonal Distance,1.0,58.8,0.3682,0.659,229.5,8469.6
+1_default,house_qp,B_middle_room,RRT*,1.0,55.55,0.356,0.1599,0.0,41.6
+1_default,house_qp,C_south_east_room,Dijkstra (Reference),1.0,50.14,0.3682,0.659,229.5,6652.9
+1_default,house_qp,C_south_east_room,Euclidean Distance,1.0,50.14,0.3682,0.659,229.5,6549.6
+1_default,house_qp,C_south_east_room,Manhattan Distance,1.0,49.98,0.3806,0.514,157.0,6280.8
+1_default,house_qp,C_south_east_room,Diagonal Distance,1.0,49.98,0.3806,0.514,157.0,6312.6
+1_default,house_qp,C_south_east_room,RRT*,1.0,48.46,0.3714,0.1469,0.0,32.2
+1_default,house_socp,A_south_west_room,Dijkstra (Reference),1.5703,78.66,0.2272,0.2007,0.4,2185.1
+1_default,house_socp,A_south_west_room,Euclidean Distance,1.5703,78.49,0.2272,0.2007,0.4,2086.7
+1_default,house_socp,A_south_west_room,Manhattan Distance,1.5703,78.49,0.2273,0.2007,0.4,2322.8
+1_default,house_socp,A_south_west_room,Diagonal Distance,1.5703,78.49,0.2272,0.2007,0.4,2102.4
+1_default,house_socp,A_south_west_room,RRT*,0.8633,40.39,0.4205,0.2007,0.3,590.0
+1_default,house_socp,B_middle_room,Dijkstra (Reference),1.7969,105.84,0.2069,0.2007,0.3,2732.1
+1_default,house_socp,B_middle_room,Euclidean Distance,1.7969,105.65,0.2069,0.2007,0.3,2677.6
+1_default,house_socp,B_middle_room,Manhattan Distance,1.7969,105.65,0.2051,0.2007,0.3,2692.3
+1_default,house_socp,B_middle_room,Diagonal Distance,1.7969,105.65,0.2069,0.2007,0.3,2738.4
+1_default,house_socp,B_middle_room,RRT*,0.8848,49.15,0.4118,0.2007,0.3,658.6
+1_default,house_socp,C_south_east_room,Dijkstra (Reference),1.7969,90.1,0.2069,0.2007,0.3,2336.0
+1_default,house_socp,C_south_east_room,Euclidean Distance,1.7969,90.1,0.2069,0.2007,0.3,2309.9
+1_default,house_socp,C_south_east_room,Manhattan Distance,1.584,79.16,0.2371,0.2007,0.3,2557.7
+1_default,house_socp,C_south_east_room,Diagonal Distance,1.584,79.16,0.2371,0.2007,0.3,2533.7
+1_default,house_socp,C_south_east_room,RRT*,0.8516,41.26,0.4246,0.2007,0.4,472.5
+2_qp_clarabel,path_qp,grid_map_1,Dijkstra (Reference),1.0,69.5,0.3248,0.089,0.0,39.6
+2_qp_clarabel,path_qp,grid_map_1,Euclidean Distance,1.0,69.5,0.3716,0.1171,0.0,33.5
+2_qp_clarabel,path_qp,grid_map_1,Manhattan Distance,1.0,69.5,0.3676,0.1168,0.0,33.4
+2_qp_clarabel,path_qp,grid_map_1,Diagonal Distance,1.0,69.5,0.3676,0.1168,0.0,33.6
+2_qp_clarabel,path_qp,grid_map_1,RRT*,1.0,64.87,0.3626,0.1243,0.0,32.0
+2_qp_clarabel,path_socp,grid_map_1,Dijkstra (Reference),0.6582,45.74,0.5002,0.2005,0.3,683.5
+2_qp_clarabel,path_socp,grid_map_1,Euclidean Distance,0.7598,52.8,0.4788,0.2007,0.3,542.0
+2_qp_clarabel,path_socp,grid_map_1,Manhattan Distance,0.7588,52.73,0.4772,0.2007,0.3,546.5
+2_qp_clarabel,path_socp,grid_map_1,Diagonal Distance,0.7588,52.73,0.4772,0.2007,0.3,514.3
+2_qp_clarabel,path_socp,grid_map_1,RRT*,0.7822,50.74,0.4642,0.2007,0.3,561.8
+2_qp_clarabel,house_qp,A_south_west_room,Dijkstra (Reference),1.0,50.09,0.3426,0.5047,152.4,124.2
+2_qp_clarabel,house_qp,A_south_west_room,Euclidean Distance,1.0,49.99,0.3426,0.5047,152.4,136.7
+2_qp_clarabel,house_qp,A_south_west_room,Manhattan Distance,1.0,49.99,0.3415,0.5055,152.8,111.6
+2_qp_clarabel,house_qp,A_south_west_room,Diagonal Distance,1.0,49.99,0.3426,0.5047,152.4,111.6
+2_qp_clarabel,house_qp,A_south_west_room,RRT*,1.0,46.78,0.3567,0.1523,0.0,34.3
+2_qp_clarabel,house_qp,B_middle_room,Dijkstra (Reference),1.0,58.9,0.3682,0.659,229.5,147.5
+2_qp_clarabel,house_qp,B_middle_room,Euclidean Distance,1.0,58.8,0.4479,0.9002,350.1,167.5
+2_qp_clarabel,house_qp,B_middle_room,Manhattan Distance,1.0,58.8,0.3689,0.6589,229.4,141.8
+2_qp_clarabel,house_qp,B_middle_room,Diagonal Distance,1.0,58.8,0.3682,0.659,229.5,141.4
+2_qp_clarabel,house_qp,B_middle_room,RRT*,1.0,55.55,0.356,0.1599,0.0,38.3
+2_qp_clarabel,house_qp,C_south_east_room,Dijkstra (Reference),1.0,50.14,0.3682,0.659,229.5,166.0
+2_qp_clarabel,house_qp,C_south_east_room,Euclidean Distance,1.0,50.14,0.3682,0.659,229.5,124.2
+2_qp_clarabel,house_qp,C_south_east_room,Manhattan Distance,1.0,49.98,0.3806,0.514,157.0,128.6
+2_qp_clarabel,house_qp,C_south_east_room,Diagonal Distance,1.0,49.98,0.3806,0.514,157.0,127.4
+2_qp_clarabel,house_qp,C_south_east_room,RRT*,1.0,48.46,0.3714,0.1469,0.0,31.9
+2_qp_clarabel,house_socp,A_south_west_room,Dijkstra (Reference),1.5703,78.66,0.2272,0.2007,0.4,2193.7
+2_qp_clarabel,house_socp,A_south_west_room,Euclidean Distance,1.5703,78.49,0.2272,0.2007,0.4,2126.0
+2_qp_clarabel,house_socp,A_south_west_room,Manhattan Distance,1.5703,78.49,0.2273,0.2007,0.4,2327.9
+2_qp_clarabel,house_socp,A_south_west_room,Diagonal Distance,1.5703,78.49,0.2272,0.2007,0.4,2147.9
+2_qp_clarabel,house_socp,A_south_west_room,RRT*,0.8633,40.39,0.4205,0.2007,0.3,593.4
+2_qp_clarabel,house_socp,B_middle_room,Dijkstra (Reference),1.7969,105.84,0.2069,0.2007,0.3,2759.5
+2_qp_clarabel,house_socp,B_middle_room,Euclidean Distance,1.7969,105.65,0.2069,0.2007,0.3,2734.9
+2_qp_clarabel,house_socp,B_middle_room,Manhattan Distance,1.7969,105.65,0.2051,0.2007,0.3,3488.7
+2_qp_clarabel,house_socp,B_middle_room,Diagonal Distance,1.7969,105.65,0.2069,0.2007,0.3,2830.0
+2_qp_clarabel,house_socp,B_middle_room,RRT*,0.8848,49.15,0.4118,0.2007,0.3,631.5
+2_qp_clarabel,house_socp,C_south_east_room,Dijkstra (Reference),1.7969,90.1,0.2069,0.2007,0.3,2784.6
+2_qp_clarabel,house_socp,C_south_east_room,Euclidean Distance,1.7969,90.1,0.2069,0.2007,0.3,2301.6
+2_qp_clarabel,house_socp,C_south_east_room,Manhattan Distance,1.584,79.16,0.2371,0.2007,0.3,3081.2
+2_qp_clarabel,house_socp,C_south_east_room,Diagonal Distance,1.584,79.16,0.2371,0.2007,0.3,2635.0
+2_qp_clarabel,house_socp,C_south_east_room,RRT*,0.8516,41.26,0.4246,0.2007,0.4,484.8
+3_socp_strict,path_qp,grid_map_1,Dijkstra (Reference),1.0,69.5,0.3248,0.089,0.0,38.8
+3_socp_strict,path_qp,grid_map_1,Euclidean Distance,1.0,69.5,0.3716,0.1171,0.0,35.4
+3_socp_strict,path_qp,grid_map_1,Manhattan Distance,1.0,69.5,0.3676,0.1168,0.0,32.6
+3_socp_strict,path_qp,grid_map_1,Diagonal Distance,1.0,69.5,0.3676,0.1168,0.0,32.5
+3_socp_strict,path_qp,grid_map_1,RRT*,1.0,64.87,0.3626,0.1243,0.0,32.3
+3_socp_strict,path_socp,grid_map_1,Dijkstra (Reference),0.6581,45.74,0.5002,0.2001,0.1,1639.5
+3_socp_strict,path_socp,grid_map_1,Euclidean Distance,0.76,52.82,0.488,0.2002,0.1,1567.5
+3_socp_strict,path_socp,grid_map_1,Manhattan Distance,0.7632,53.04,0.4826,0.2002,0.1,1054.0
+3_socp_strict,path_socp,grid_map_1,Diagonal Distance,0.7632,53.04,0.4826,0.2002,0.1,1061.4
+3_socp_strict,path_socp,grid_map_1,RRT*,0.7823,50.75,0.4824,0.2001,0.1,1360.3
+3_socp_strict,house_qp,A_south_west_room,Dijkstra (Reference),1.0,50.09,0.3426,0.5047,152.4,6379.2
+3_socp_strict,house_qp,A_south_west_room,Euclidean Distance,1.0,49.99,0.3426,0.5047,152.4,6375.8
+3_socp_strict,house_qp,A_south_west_room,Manhattan Distance,1.0,49.99,0.3415,0.5055,152.8,7011.8
+3_socp_strict,house_qp,A_south_west_room,Diagonal Distance,1.0,49.99,0.3426,0.5047,152.4,7850.2
+3_socp_strict,house_qp,A_south_west_room,RRT*,1.0,46.78,0.3567,0.1523,0.0,39.4
+3_socp_strict,house_qp,B_middle_room,Dijkstra (Reference),1.0,58.9,0.3682,0.659,229.5,8917.7
+3_socp_strict,house_qp,B_middle_room,Euclidean Distance,1.0,58.8,0.4479,0.9002,350.1,7905.8
+3_socp_strict,house_qp,B_middle_room,Manhattan Distance,1.0,58.8,0.3689,0.6589,229.4,9690.7
+3_socp_strict,house_qp,B_middle_room,Diagonal Distance,1.0,58.8,0.3682,0.659,229.5,9450.9
+3_socp_strict,house_qp,B_middle_room,RRT*,1.0,55.55,0.356,0.1599,0.0,46.5
+3_socp_strict,house_qp,C_south_east_room,Dijkstra (Reference),1.0,50.14,0.3682,0.659,229.5,7101.3
+3_socp_strict,house_qp,C_south_east_room,Euclidean Distance,1.0,50.14,0.3682,0.659,229.5,7031.6
+3_socp_strict,house_qp,C_south_east_room,Manhattan Distance,1.0,49.98,0.3806,0.514,157.0,6775.2
+3_socp_strict,house_qp,C_south_east_room,Diagonal Distance,1.0,49.98,0.3806,0.514,157.0,7097.5
+3_socp_strict,house_qp,C_south_east_room,RRT*,1.0,48.46,0.3714,0.1469,0.0,33.3
+3_socp_strict,house_socp,A_south_west_room,Dijkstra (Reference),1.5719,78.74,0.2281,0.2002,0.1,6681.7
+3_socp_strict,house_socp,A_south_west_room,Euclidean Distance,1.5719,78.57,0.2281,0.2002,0.1,6083.0
+3_socp_strict,house_socp,A_south_west_room,Manhattan Distance,1.5719,78.57,0.2281,0.2002,0.1,6920.8
+3_socp_strict,house_socp,A_south_west_room,Diagonal Distance,1.5719,78.57,0.2281,0.2002,0.1,6379.7
+3_socp_strict,house_socp,A_south_west_room,RRT*,0.8636,40.4,0.4233,0.2002,0.1,2043.5
+3_socp_strict,house_socp,B_middle_room,Dijkstra (Reference),1.7986,105.94,0.2059,0.2002,0.1,8084.3
+3_socp_strict,house_socp,B_middle_room,Euclidean Distance,1.7986,105.75,0.2059,0.2002,0.1,7783.5
+3_socp_strict,house_socp,B_middle_room,Manhattan Distance,1.7987,105.76,0.2058,0.2002,0.1,7197.1
+3_socp_strict,house_socp,B_middle_room,Diagonal Distance,1.7986,105.75,0.2059,0.2002,0.1,7479.5
+3_socp_strict,house_socp,B_middle_room,RRT*,0.8859,49.21,0.4127,0.2002,0.1,1797.8
+3_socp_strict,house_socp,C_south_east_room,Dijkstra (Reference),1.7986,90.19,0.2059,0.2002,0.1,6314.5
+3_socp_strict,house_socp,C_south_east_room,Euclidean Distance,1.7986,90.19,0.2059,0.2002,0.1,5942.8
+3_socp_strict,house_socp,C_south_east_room,Manhattan Distance,1.5851,79.22,0.2385,0.2002,0.1,6236.6
+3_socp_strict,house_socp,C_south_east_room,Diagonal Distance,1.5851,79.22,0.2385,0.2002,0.1,6177.7
+3_socp_strict,house_socp,C_south_east_room,RRT*,0.8533,41.35,0.4325,0.2002,0.1,1053.9
+4_loose_fast,path_qp,grid_map_1,Dijkstra (Reference),1.0,69.5,0.3248,0.089,0.0,39.5
+4_loose_fast,path_qp,grid_map_1,Euclidean Distance,1.0,69.5,0.3716,0.1171,0.0,33.5
+4_loose_fast,path_qp,grid_map_1,Manhattan Distance,1.0,69.5,0.3676,0.1168,0.0,32.5
+4_loose_fast,path_qp,grid_map_1,Diagonal Distance,1.0,69.5,0.3676,0.1168,0.0,32.6
+4_loose_fast,path_qp,grid_map_1,RRT*,1.0,64.87,0.3626,0.1243,0.0,33.5
+4_loose_fast,path_socp,grid_map_1,Dijkstra (Reference),0.6582,45.74,0.5037,0.2005,0.3,302.8
+4_loose_fast,path_socp,grid_map_1,Euclidean Distance,0.7549,52.46,0.477,0.2032,1.6,313.2
+4_loose_fast,path_socp,grid_map_1,Manhattan Distance,0.7539,52.39,0.4778,0.2032,1.6,303.3
+4_loose_fast,path_socp,grid_map_1,Diagonal Distance,0.7539,52.39,0.4778,0.2032,1.6,308.8
+4_loose_fast,path_socp,grid_map_1,RRT*,0.7773,50.43,0.4754,0.2032,1.6,278.9
+4_loose_fast,house_qp,A_south_west_room,Dijkstra (Reference),1.0,50.09,0.3426,0.5047,152.4,129.3
+4_loose_fast,house_qp,A_south_west_room,Euclidean Distance,1.0,49.99,0.3426,0.5047,152.4,120.7
+4_loose_fast,house_qp,A_south_west_room,Manhattan Distance,1.0,49.99,0.3415,0.5055,152.8,100.3
+4_loose_fast,house_qp,A_south_west_room,Diagonal Distance,1.0,49.99,0.3426,0.5047,152.4,100.1
+4_loose_fast,house_qp,A_south_west_room,RRT*,1.0,46.78,0.3567,0.1523,0.0,34.1
+4_loose_fast,house_qp,B_middle_room,Dijkstra (Reference),1.0,58.9,0.3682,0.659,229.5,143.2
+4_loose_fast,house_qp,B_middle_room,Euclidean Distance,1.0,58.8,0.4479,0.9002,350.1,256.0
+4_loose_fast,house_qp,B_middle_room,Manhattan Distance,1.0,58.8,0.3689,0.6589,229.4,148.1
+4_loose_fast,house_qp,B_middle_room,Diagonal Distance,1.0,58.8,0.3682,0.659,229.5,136.2
+4_loose_fast,house_qp,B_middle_room,RRT*,1.0,55.55,0.356,0.1599,0.0,39.2
+4_loose_fast,house_qp,C_south_east_room,Dijkstra (Reference),1.0,50.14,0.3682,0.659,229.5,142.3
+4_loose_fast,house_qp,C_south_east_room,Euclidean Distance,1.0,50.14,0.3682,0.659,229.5,127.6
+4_loose_fast,house_qp,C_south_east_room,Manhattan Distance,1.0,49.98,0.3806,0.514,157.0,116.9
+4_loose_fast,house_qp,C_south_east_room,Diagonal Distance,1.0,49.98,0.3806,0.514,157.0,110.9
+4_loose_fast,house_qp,C_south_east_room,RRT*,1.0,48.46,0.3714,0.1469,0.0,31.4
+4_loose_fast,house_socp,A_south_west_room,Dijkstra (Reference),1.5605,78.17,0.227,0.2033,1.6,1196.2
+4_loose_fast,house_socp,A_south_west_room,Euclidean Distance,1.5605,78.01,0.227,0.2033,1.6,1177.2
+4_loose_fast,house_socp,A_south_west_room,Manhattan Distance,1.5605,78.01,0.227,0.2033,1.6,1220.9
+4_loose_fast,house_socp,A_south_west_room,Diagonal Distance,1.5605,78.01,0.227,0.2033,1.6,1308.6
+4_loose_fast,house_socp,A_south_west_room,RRT*,0.8584,40.16,0.4191,0.2032,1.6,348.6
+4_loose_fast,house_socp,B_middle_room,Dijkstra (Reference),1.7861,105.21,0.2049,0.2033,1.7,1667.7
+4_loose_fast,house_socp,B_middle_room,Euclidean Distance,1.7861,105.02,0.2049,0.2033,1.7,1591.7
+4_loose_fast,house_socp,B_middle_room,Manhattan Distance,1.7861,105.02,0.2049,0.2033,1.7,1642.1
+4_loose_fast,house_socp,B_middle_room,Diagonal Distance,1.7861,105.02,0.2049,0.2033,1.7,1514.6
+4_loose_fast,house_socp,B_middle_room,RRT*,0.8799,48.88,0.4103,0.2032,1.6,427.4
+4_loose_fast,house_socp,C_south_east_room,Dijkstra (Reference),1.7861,89.56,0.2049,0.2033,1.7,1363.5
+4_loose_fast,house_socp,C_south_east_room,Euclidean Distance,1.7861,89.56,0.2049,0.2033,1.7,1461.0
+4_loose_fast,house_socp,C_south_east_room,Manhattan Distance,1.5752,78.72,0.2374,0.2031,1.6,1390.2
+4_loose_fast,house_socp,C_south_east_room,Diagonal Distance,1.5752,78.72,0.2374,0.2031,1.6,1343.9
+4_loose_fast,house_socp,C_south_east_room,RRT*,0.8477,41.07,0.4201,0.2033,1.6,340.5

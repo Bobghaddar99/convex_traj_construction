@@ -1,0 +1,4 @@
+config: osqp_1e-9_500
+settings: --qp-solver osqp-only --osqp-eps 1e-09 --osqp-max-iter 500
+command (run in /home/ibrahim/Desktop/convex/codes/path_search):
+  python qp_any_map.py /home/ibrahim/Desktop/convex/codes/path_search/results/grid_map_1.txt --repeats 1 --qp-solver osqp-only --osqp-eps 1e-09 --osqp-max-iter 500 --out /home/ibrahim/Desktop/convex/codes/settings_tests/osqp/osqp_1e-9_500/path

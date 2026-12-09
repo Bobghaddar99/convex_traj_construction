@@ -83,6 +83,9 @@ const SIZES = {
   "trajectory/path/results/rrt_star_socp/seed_statistics.png": [2250, 570],
   "trajectory/evaluation/slam_B_middle_room/paths.png": [1050, 1050],
   "trajectory/path/results/rrt_star/paper_fig10_vs_ours.png": [2700, 960],
+  "trajectory/slam/results/rrt_star_slam/B_middle_room_comparison.png": [2250, 975],
+  "turtlebot3_house_slam/slam_results/6_dwa_figures/diagonal_goal_B_map.png": [1597, 957],
+  "turtlebot3_house_slam/slam_results/6_dwa_figures/diagonal_goal_B_velocity_acceleration.png": [1939, 939],
 };
 
 // Picture fitted inside the box (keeps aspect ratio, centred), on a light card.
@@ -244,12 +247,25 @@ pres.addSection({ title: "Part 1: Paper reproduction" });
 {
   const s = content("Part 1: Paper reproduction");
   s.addText("In a simulated house, DWA reaches only 3 of 9 goals with the paper's settings", { placeholder: "title" });
-  image(s, "turtlebot3_house_slam/slam_results/2_paths/04_diagonal_dwa_trajectories.png", 0.6, 1.3, 12.1, 4.6, "a1_img",
-        "Diagonal A* plus DWA on the SLAM map, paper and optimized weights");
-  card(s, 0.6, 6.05, 12.1, 0.85, "a2_cap_bg");
-  s.addText("TurtleBot3 house in Gazebo · map built with SLAM Toolbox · Nav2 with pure DWA (DWB) · 3 runs per goal · simulation only",
-    { x: 0.85, y: 6.05, w: 11.6, h: 0.85, fontSize: 15, color: C.text1, valign: "middle", margin: 0, isTextBox: true,
-      objectName: "a2_cap" });
+  image(s, "turtlebot3_house_slam/slam_results/6_dwa_figures/diagonal_goal_B_map.png", 0.6, 1.3, 8.6, 5.5, "a1_img",
+        "Diagonal A* plus DWA to goal B: paper weights reach it, alternative weights stop 2 m short");
+  stat(s, 9.5, 1.4, 3.2, 1.6, "3 / 9", "goals reached with the paper's Table 3 weights", C.accent2, "a2_p");
+  stat(s, 9.5, 3.2, 3.2, 1.6, "0 / 9", "with alternative weights (tuned on two other goals)", C.accent2, "a3_o");
+  card(s, 9.5, 5.0, 3.2, 1.8, "a4_cap_bg");
+  s.addText("TurtleBot3 house in Gazebo · SLAM Toolbox map · Nav2 pure DWA (DWB) · 3 runs per goal · simulation only",
+    { x: 9.7, y: 5.05, w: 2.8, h: 1.7, fontSize: 13, color: C.text1, valign: "middle", margin: 0, isTextBox: true,
+      objectName: "a4_cap" });
+  s.addNotes("Goal B, Diagonal A* plan. Orange: the paper-weight run that reached the goal. Green: the best alternative-weight run, which aborted 2.0 m short. Only runs that reached the goal are drawn, or the closest failed run when none did.");
+}
+{
+  const s = content("Part 1: Paper reproduction");
+  s.addText("DWA's sudden stops reach 13× its own acceleration limit", { placeholder: "title" });
+  image(s, "turtlebot3_house_slam/slam_results/6_dwa_figures/diagonal_goal_B_velocity_acceleration.png", 0.6, 1.3, 12.1, 4.2,
+        "a1_img", "Commanded speed and acceleration of DWA to goal B, paper and alternative weights");
+  stat(s, 0.6, 5.6, 3.85, 1.3, "6.3 m/s²", "paper weights, one-step stop", C.accent2, "a2_d1", 24);
+  stat(s, 4.75, 5.6, 3.85, 1.3, "0.70 m/s", "paper peak speed, reached in 32.2 s", C.accent1, "a3_d2", 24);
+  stat(s, 8.9, 5.6, 3.85, 1.3, "1.20 m/s", "alternative weights, 2.0 m short", C.accent5, "a4_d3", 24);
+  s.addNotes("|a| is the change of the commanded speed per 0.1 s control step. Outside the stops DWA stays at its 0.5 m/s² limit. Simulation only.");
 }
 {
   const s = content("Part 1: Paper reproduction");
@@ -297,7 +313,7 @@ pres.addSection({ title: "Part 2: Our additions" });
     { text: "pass the waypoints · start and stop at rest · v, a, jerk continuous", options: { color: HEX.lt1 } },
   ], { x: 0.9, y: 1.4, w: 11.5, h: 1.15, fontSize: 17, valign: "middle", margin: 0, isTextBox: true, objectName: "a1_obj" });
   stepCard(s, 0.6, 2.85, 3.85, 3.3, 1, C.accent1, "Normalize time",
-    "Segment time Tᵢ = α·T̄ᵢ and τ = t / Tᵢ ∈ [0, 1]. The curve's shape no longer depends on α.", "a2_n1");
+    "Tᵢ = α·T̄ᵢ with T̄ᵢ = dᵢ / 0.2 m/s, the QP's own timing; τ = t / Tᵢ ∈ [0, 1]. α < 1 is faster than the QP.", "a2_n1");
   stepCard(s, 4.75, 2.85, 3.85, 3.3, 2, C.accent1, "Cone limits",
     "‖p′(τ) / T̄ᵢ‖ ≤ v_max·α\n‖p″(τ) / T̄ᵢ²‖ ≤ a_max·α²\nat 20 points per segment: a convex SOCP.", "a3_n2");
   stepCard(s, 8.9, 2.85, 3.85, 3.3, 3, C.accent3, "Bisection on α",
@@ -309,29 +325,30 @@ pres.addSection({ title: "Part 2: Our additions" });
   s.addText("Judged by the same rules, only the SOCP stays within the limits on every map", { placeholder: "title" });
   image(s, "trajectory/evaluation/overview.png", 0.6, 1.3, 7.9, 5.6, "a1_img",
         "QP vs SOCP: total time, peak speed, peak acceleration, samples outside free space");
-  stat(s, 8.8, 1.4, 3.9, 1.65, "29 % faster", "SOCP on the paper's Fig. 9 map: 46.5 s vs 65.4 s", C.accent3, "a2_s1");
+  stat(s, 8.8, 1.4, 3.9, 1.65, "24 % faster", "SOCP on the paper's Fig. 9 map: 49.5 s vs 65.4 s", C.accent3, "a2_s1");
   stat(s, 8.8, 3.25, 3.9, 1.65, "+152–230 %", "QP acceleration over the limit on the SLAM routes", C.accent2, "a3_s2");
   stat(s, 8.8, 5.1, 3.9, 1.65, "≤ 0.4 %", "SOCP worst overshoot, between its check points", C.accent1, "a4_s3");
-  s.addNotes("Exact peaks over the whole curve, limits 0.5 m/s and 0.2 m/s². On the SLAM routes the SOCP takes 80–98 s because it has to respect the acceleration limit.");
+  s.addNotes("Exact peaks over the whole curve, limits 0.5 m/s and 0.2 m/s². On the SLAM routes the SOCP takes 78–106 s (α 1.57–1.80) because it has to respect the acceleration limit.");
 }
 {
   const s = content("Part 2: Our additions");
-  s.addText("RRT* + SOCP is fastest: 45.8 s on average, 30 % faster than the paper", { placeholder: "title" });
+  s.addText("RRT* + SOCP is fastest: 52.1 s on average, 20 % faster than the paper", { placeholder: "title" });
   image(s, "trajectory/path/results/rrt_star_socp/trajectories.png", 0.6, 1.3, 8.8, 5.6, "a1_img",
         "A* and RRT* waypoints, QP vs SOCP, on the Figure 9 map");
   stat(s, 9.7, 1.4, 3.0, 1.65, "65.4 s", "paper: A* + QP", C.accent5, "a2_r0");
   stat(s, 9.7, 3.25, 3.0, 1.65, "61.9 s", "RRT* + QP (mean of 20 seeds)", C.accent2, "a3_r1");
-  stat(s, 9.7, 5.1, 3.0, 1.65, "45.8 s", "RRT* + SOCP (mean of 20 seeds)", C.accent3, "a4_r2");
-  s.addNotes("RRT* plans in continuous space with a 0.3 m margin, then shortcuts and resamples. Both smoothers use collision-aware refinement. No trajectory enters an obstacle.");
+  stat(s, 9.7, 5.1, 3.0, 1.65, "52.1 s", "RRT* + SOCP (mean of 20 seeds; best 44.5 s)", C.accent3, "a4_r2");
+  s.addNotes("RRT* plans in continuous space with a 0.3 m margin, then shortcuts and resamples. Both smoothers use collision-aware refinement. No trajectory enters an obstacle. Best seed (18): SOCP 44.5 s vs QP 61.5 s.");
 }
 {
   const s = content("Part 2: Our additions");
-  s.addText("Across 20 RRT* seeds the SOCP is faster every time and holds the limit", { placeholder: "title" });
+  s.addText("The SOCP beats the QP on 18 of 20 seeds; on the other 2 the QP breaks the limit", { placeholder: "title" });
   image(s, "trajectory/path/results/rrt_star_socp/seed_statistics.png", 0.6, 1.4, 12.1, 3.2, "a1_img",
         "Spread over 20 RRT* seeds of time, acceleration, speed and clearance");
   stat(s, 0.6, 5.0, 3.85, 1.75, "61.9 ± 0.3 s", "RRT* + QP total time", C.accent2, "a2_q");
-  stat(s, 4.75, 5.0, 3.85, 1.75, "45.8 ± 2.1 s", "RRT* + SOCP total time", C.accent3, "a3_s");
-  stat(s, 8.9, 5.0, 3.85, 1.75, "20 / 20", "seeds collision-free for both methods", C.accent1, "a4_c");
+  stat(s, 4.75, 5.0, 3.85, 1.75, "52.1 ± 7.6 s", "RRT* + SOCP total time", C.accent3, "a3_s");
+  stat(s, 8.9, 5.0, 3.85, 1.75, "2 / 20", "seeds where the SOCP is slower: the QP's |a| there is 0.27–0.28", C.accent2, "a4_c");
+  s.addNotes("Seeds 6 and 8: the SOCP takes 70–72 s against the QP's 62 s, because the QP's acceleration reaches 0.27–0.28 m/s² (limit 0.20). All 20 seeds are collision-free for both methods.");
 }
 {
   const s = content("Part 2: Our additions");
@@ -339,25 +356,43 @@ pres.addSection({ title: "Part 2: Our additions" });
   image(s, "trajectory/evaluation/slam_B_middle_room/paths.png", 0.6, 1.3, 5.4, 5.6, "a1_img",
         "QP and SOCP trajectories on SLAM route B");
   const head = ["Route", "QP time", "QP peak |a|", "SOCP time", "SOCP peak |a|"].map((t) => ({ text: t, options: TABLE_HEAD }));
-  const body = [["A, south-west", "50.0 s", "0.50", "80.2 s", "0.20"],
-                ["B, middle", "58.8 s", "0.66", "98.2 s", "0.20"],
-                ["C, south-east", "50.0 s", "0.51", "83.4 s", "0.20"]]
+  const body = [["A, south-west", "50.0 s", "0.50", "78.5 s", "0.20"],
+                ["B, middle", "58.8 s", "0.66", "105.7 s", "0.20"],
+                ["C, south-east", "50.0 s", "0.51", "79.2 s", "0.20"]]
     .map((r) => r.map((t, j) => ({ text: t, options: { fontSize: 14, color: j === 2 ? HEX.accent2 : (j === 4 ? HEX.accent3 : HEX.dk1),
                                                        bold: j === 2 || j === 4, fill: { color: HEX.lt2 } } })));
   s.addTable([head, ...body], { x: 6.4, y: 1.5, w: 6.3, colW: [1.7, 1.1, 1.2, 1.1, 1.2], rowH: 0.55,
     border: { type: "solid", pt: 1, color: HEX.lt1 }, objectName: "a2_table", valign: "middle" });
   card(s, 6.4, 4.0, 6.3, 2.8, "a3_txt_bg");
   s.addText(bullets(["Limits 0.5 m/s and 0.2 m/s² (m/s² in the table)", "No sample leaves known free space for either method",
-                     "Uniform α slows the whole route to fit the start, stop and sharp corners"]),
+                     "Dense 0.2 m A* waypoints need α = 1.6–1.8: one tight spot slows the whole route"]),
     { x: 6.65, y: 4.15, w: 5.8, h: 2.5, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true,
       paraSpaceAfter: 8, objectName: "a3_txt" });
 }
 {
   const s = content("Part 2: Our additions");
+  s.addText("On the SLAM map, RRT* waypoints halve the SOCP's time", { placeholder: "title" });
+  image(s, "trajectory/slam/results/rrt_star_slam/B_middle_room_comparison.png", 0.6, 1.3, 12.1, 3.7, "a1_img",
+        "Route B: RRT* + QP, RRT* + SOCP and Diagonal A* + SOCP, map, speed and acceleration");
+  const head = ["Route", "A* + SOCP", "RRT* + QP", "RRT* + SOCP"].map((t) => ({ text: t, options: { ...TABLE_HEAD, fontSize: 13 } }));
+  const body = [["A, south-west", "78.5 s", "47.1 s", "39.6 s"], ["B, middle", "105.7 s", "56.0 s", "48.9 s"],
+                ["C, south-east", "79.2 s", "47.9 s", "42.7 s"]]
+    .map((r) => r.map((t, j) => ({ text: t, options: { fontSize: 13, bold: j === 3, color: j === 3 ? HEX.accent3 : HEX.dk1,
+                                                       fill: { color: HEX.lt2 } } })));
+  s.addTable([head, ...body], { x: 0.6, y: 5.15, w: 7.0, colW: [2.2, 1.6, 1.6, 1.6], rowH: 0.36,
+    border: { type: "solid", pt: 1, color: HEX.lt1 }, objectName: "a2_table", valign: "middle" });
+  card(s, 7.9, 5.15, 4.8, 1.6, "a3_why_bg");
+  s.addText("Mean of 10 RRT* seeds per route. RRT*: 12–16 waypoints up to 1 m apart, vs 45–57 grid cells 0.2 m apart for A*.",
+    { x: 8.1, y: 5.2, w: 4.4, h: 1.5, fontSize: 14, color: C.text1, valign: "middle", margin: 0, isTextBox: true,
+      objectName: "a3_why" });
+  s.addNotes("Same start and goals as the Diagonal A* routes. RRT* keeps 0.3 m from anything not free on the SLAM map, then shortcuts and resamples. SOCP alpha drops from 1.6–1.8 to 0.80–0.97. Times are means of 10 seeds; the QP stays within the limits on RRT* paths too.");
+}
+{
+  const s = content("Part 2: Our additions");
   s.addText("Honest check: a time-scaled QP gets within about 1 % of the SOCP", { placeholder: "title" });
   const head = ["Case (same time split)", "QP scaled by α", "SOCP"].map((t) => ({ text: t, options: TABLE_HEAD }));
-  const body = [["Figure 9, A*", "47.0 s", "46.5 s"], ["SLAM route A", "81.2 s", "80.1 s"],
-                ["SLAM route B", "99.5 s", "98.2 s"], ["SLAM route C", "84.3 s", "83.4 s"]]
+  const body = [["Figure 9, A*", "50.1 s", "49.5 s"], ["SLAM route A", "79.4 s", "78.5 s"],
+                ["SLAM route B", "106.7 s", "105.7 s"], ["SLAM route C", "80.1 s", "79.2 s"]]
     .map((r) => r.map((t, j) => ({ text: t, options: { fontSize: 15, bold: j === 2, color: j === 2 ? HEX.accent3 : HEX.dk1,
                                                        fill: { color: HEX.lt2 } } })));
   s.addTable([head, ...body], { x: 0.6, y: 1.6, w: 6.0, colW: [2.8, 1.7, 1.5], rowH: 0.6,
@@ -388,7 +423,8 @@ pres.addSection({ title: "Conclusions" });
     "The paper's A*, QP (Fig. 10) and DWA pipeline reproduce on its own maps",
     "The QP checks limits only at waypoints; on dense routes acceleration reaches 3.3× the limit",
     "The adaptive-time SOCP holds the limits everywhere and picks the shortest time",
-    "RRT* + SOCP: 45.8 s vs the paper's 65.4 s on the Fig. 9 map",
+    "RRT* + SOCP: 52.1 s mean (best 44.5 s) vs the paper's 65.4 s on Fig. 9",
+    "On the SLAM map, RRT* + SOCP takes 40–49 s, half of A* + SOCP",
   ], C.accent4, "a1_done");
   col(6.85, "Next steps", [
     "Separate time scale per segment instead of one α",
